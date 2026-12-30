@@ -1,0 +1,9 @@
+API breakage: var Flow.WebSocketEventsArguments.eventTypes has declared type change from Swift.String? to [Swift.String]?
+API breakage: accessor Flow.WebSocketEventsArguments.eventTypes.Get() has return type change from Swift.String? to [Swift.String]?
+API breakage: var Flow.WebSocketEventsArguments.addresses has declared type change from Swift.String? to [Swift.String]?
+API breakage: accessor Flow.WebSocketEventsArguments.addresses.Get() has return type change from Swift.String? to [Swift.String]?
+API breakage: var Flow.WebSocketEventsArguments.contracts has declared type change from Swift.String? to [Swift.String]?
+API breakage: accessor Flow.WebSocketEventsArguments.contracts.Get() has return type change from Swift.String? to [Swift.String]?
+API breakage: constructor Flow.WebSocketEventsArguments.init(eventTypes:addresses:contracts:startBlockHeight:startBlockId:heartbeatInterval:) has parameter 0 type change from Swift.String? to [Swift.String]?
+API breakage: constructor Flow.WebSocketEventsArguments.init(eventTypes:addresses:contracts:startBlockHeight:startBlockId:heartbeatInterval:) has parameter 1 type change from Swift.String? to [Swift.String]?
+API breakage: constructor Flow.WebSocketEventsArguments.init(eventTypes:addresses:contracts:startBlockHeight:startBlockId:heartbeatInterval:) has parameter 2 type change from Swift.String? to [Swift.String]?
