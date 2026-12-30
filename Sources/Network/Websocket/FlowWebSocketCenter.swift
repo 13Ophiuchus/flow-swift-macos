@@ -13,36 +13,42 @@ import NIOPosix
 import NIOWebSocket
 
 /// Central coordinator for WebSocket connections and subscriptions.
+///
+/// A single pump task reads the shared `envelopes` bus once and routes each
+/// message to the subscription whose ID it carries. Concurrent iteration of
+/// one `AsyncStream` would otherwise split messages between consumers.
 public actor FlowWebSocketCenter {
     public static let shared = FlowWebSocketCenter()
+
+    /// Access node limit: concurrent subscriptions per connection.
+    public static let maxConcurrentSubscriptions = 20
 
     private let nioClient: FlowNIOWebSocketClient
 
     // MARK: - Shared envelope bus
 
-    //
-    // All decoded inbound envelopes from the NIO pipeline are funnelled into
-    // this single AsyncStream via `envelopeContinuation`. Each call to
-    // `subscribeToTransactionStatus` creates a child AsyncThrowingStream that
-    // filters by subscription ID — no fan-out library needed.
     private let envelopeContinuation: AsyncStream<Flow.WebSocketEnvelope>.Continuation
     public let envelopes: AsyncStream<Flow.WebSocketEnvelope>
 
     private static let defaultAddressesJSONPath: String =
         "/Users/nicreich/flow-swift-macos/Sources/Cadence/addresses.json"
 
+    // MARK: - Subscription routing
+
+    struct Route: Sendable {
+        let handle: @Sendable (Flow.WebSocketEnvelope) -> Void
+        let finish: @Sendable (Error?) -> Void
+    }
+
+    private var routes: [String: Route] = [:]
+    private var pumpTask: Task<Void, Never>?
+
     /// Designated initialiser. Pass a custom `nioClient` in tests.
     public init(nioClient: FlowNIOWebSocketClient? = nil) {
-        // Build the shared envelope stream first so the continuation
-        // is stored in a `let` before we capture it — this satisfies
-        // Swift 6's rule that a `var` cannot be referenced in a
-        // concurrently-executing (@Sendable) closure (error at old line 45).
         var cont: AsyncStream<Flow.WebSocketEnvelope>.Continuation!
         envelopes = AsyncStream { cont = $0 }
-        envelopeContinuation = cont // now a `let`; safe to capture below
+        envelopeContinuation = cont
 
-        // Capture the stored `let` property, not the local `var`.
-        // AsyncStream.Continuation is Sendable, so this closure is safe.
         let deliver: @Sendable (Flow.WebSocketEnvelope) -> Void = { [cont] in
             cont!.yield($0)
         }
@@ -71,54 +77,172 @@ public actor FlowWebSocketCenter {
     }
 
     public func disconnect() async {
+        pumpTask?.cancel()
+        pumpTask = nil
+        finishAllRoutes(error: nil)
         await nioClient.disconnect()
         envelopeContinuation.finish()
     }
 
+    /// Number of active subscriptions on this connection (limit: 20).
+    public var activeSubscriptionCount: Int { routes.count }
+
+    /// Subscribes to the `events` topic. Each element is one block's matching
+    /// events, or a heartbeat (`isHeartbeat`) with no events. Cancelling the
+    /// consuming task unsubscribes. Omit both start parameters to stream live.
+    public func subscribeToEvents(
+        filter: FlowEventFilter,
+        startBlockHeight: UInt64? = nil,
+        startBlockID: Flow.ID? = nil,
+        heartbeatInterval: UInt64 = 10
+    ) async throws -> AsyncThrowingStream<Flow.EventStreamBlock, Error> {
+        guard startBlockHeight == nil || startBlockID == nil else {
+            throw Flow.FError.customError(msg: "Provide either startBlockHeight or startBlockID, not both")
+        }
+        guard heartbeatInterval >= 1 else {
+            throw Flow.FError.customError(msg: "heartbeatInterval must be at least 1 block")
+        }
+
+        let subscriptionId = "ev:" + String(
+            UUID().uuidString.replacingOccurrences(of: "-", with: "").lowercased().prefix(8)
+        )
+        let (stream, continuation) = AsyncThrowingStream<Flow.EventStreamBlock, Error>.makeStream()
+
+        try addRoute(
+            id: subscriptionId,
+            handle: { envelope in
+                if let error = envelope.error {
+                    continuation.finish(throwing: Flow.FError.customError(
+                        msg: "Server rejected events subscription \(subscriptionId): [\(error.code)] \(error.message)"
+                    ))
+                    return
+                }
+                guard envelope.topic == .events else { return }
+                if let decodeError = envelope.eventsDecodeError {
+                    continuation.finish(throwing: Flow.FError.customError(
+                        msg: "Could not decode events payload for \(subscriptionId): \(decodeError)"
+                    ))
+                    return
+                }
+                guard let payload = envelope.eventsPayload else { return }
+                continuation.yield(Flow.EventStreamBlock(payload))
+            },
+            finish: { error in continuation.finish(throwing: error) }
+        )
+        continuation.onTermination = { [weak self] _ in
+            guard let self else { return }
+            _Concurrency.Task { await self.releaseRoute(subscriptionId) }
+        }
+
+        do {
+            try await nioClient.connectIfNeeded()
+            startPumpIfNeeded()
+            try await nioClient.sendSubscribeMessage(
+                subscriptionId: subscriptionId,
+                topic: .events,
+                arguments: filter.arguments(
+                    startBlockHeight: startBlockHeight,
+                    startBlockID: startBlockID?.hex,
+                    heartbeatInterval: heartbeatInterval
+                )
+            )
+        } catch {
+            routes.removeValue(forKey: subscriptionId)
+            continuation.finish(throwing: error)
+            throw error
+        }
+        return stream
+    }
+
     /// Send a subscribe frame and return an `AsyncThrowingStream` of decoded
     /// `TransactionStatusBody` payloads for the given transaction ID.
-    ///
-    /// `Flow.WebSocketEnvelope.id` carries the subscription ID (not `subscriptionId`).
     public func subscribeToTransactionStatus(
         id: Flow.ID
     ) async throws -> AsyncThrowingStream<Flow.TopicResponse<Flow.TransactionStatusBody>, Error> {
-        try await nioClient.connectIfNeeded()
-        try await nioClient.sendTransactionStatusSubscribe(id: id)
-
-        // AsyncStream is Sendable — safe to capture into the Task below.
-        let envelopes = self.envelopes
         let subscriptionId = "tx:\(id.hex.prefix(16))"
+        let (stream, continuation) = AsyncThrowingStream<
+            Flow.TopicResponse<Flow.TransactionStatusBody>, Error
+        >.makeStream()
 
-        return AsyncThrowingStream { continuation in
-            _Concurrency.Task {
-                for await envelope in envelopes {
-                    guard envelope.id == subscriptionId else { continue }
-
-                    if let error = envelope.error {
-                        continuation.finish(
-                            throwing: Flow.FError.customError(
-                                msg: "Server rejected subscription \(subscriptionId): [\(error.code)] \(error.message)"
-                            )
-                        )
-                        return
-                    }
-
-                    // `WebSocketEnvelope.id` is the subscription ID field —
-                    // there is no `subscriptionId` property (old line 91 error).
-                    guard
-                        envelope.topic == .transactionStatuses,
-                        let payload = envelope.transactionStatusPayload
-                    else { continue }
-
-                    continuation.yield(
-                        Flow.TopicResponse(
-                            subscriptionId: envelope.id ?? subscriptionId,
-                            payload: payload
-                        )
-                    )
+        try addRoute(
+            id: subscriptionId,
+            handle: { envelope in
+                if let error = envelope.error {
+                    continuation.finish(throwing: Flow.FError.customError(
+                        msg: "Server rejected subscription \(subscriptionId): [\(error.code)] \(error.message)"
+                    ))
+                    return
                 }
-                continuation.finish()
+                guard
+                    envelope.topic == .transactionStatuses,
+                    let payload = envelope.transactionStatusPayload
+                else { return }
+                continuation.yield(
+                    Flow.TopicResponse(subscriptionId: envelope.id ?? subscriptionId, payload: payload)
+                )
+            },
+            finish: { error in continuation.finish(throwing: error) }
+        )
+        continuation.onTermination = { [weak self] _ in
+            guard let self else { return }
+            _Concurrency.Task { await self.releaseRoute(subscriptionId) }
+        }
+
+        do {
+            try await nioClient.connectIfNeeded()
+            startPumpIfNeeded()
+            try await nioClient.sendTransactionStatusSubscribe(id: id)
+        } catch {
+            routes.removeValue(forKey: subscriptionId)
+            continuation.finish(throwing: error)
+            throw error
+        }
+        return stream
+    }
+
+    // MARK: - Routing internals
+
+    func addRoute(
+        id: String,
+        handle: @escaping @Sendable (Flow.WebSocketEnvelope) -> Void,
+        finish: @escaping @Sendable (Error?) -> Void
+    ) throws {
+        guard routes[id] == nil else {
+            throw Flow.FError.customError(msg: "Already subscribed with id \(id)")
+        }
+        guard routes.count < Self.maxConcurrentSubscriptions else {
+            throw Flow.FError.customError(
+                msg: "Subscription limit reached (\(Self.maxConcurrentSubscriptions) per connection)"
+            )
+        }
+        routes[id] = Route(handle: handle, finish: finish)
+    }
+
+    func route(_ envelope: Flow.WebSocketEnvelope) {
+        guard let id = envelope.id, let route = routes[id] else { return }
+        route.handle(envelope)
+    }
+
+    private func releaseRoute(_ id: String) async {
+        guard routes.removeValue(forKey: id) != nil else { return }
+        try? await nioClient.sendUnsubscribe(subscriptionId: id)
+    }
+
+    private func finishAllRoutes(error: Error?) {
+        let all = routes
+        routes.removeAll()
+        for route in all.values { route.finish(error) }
+    }
+
+    private func startPumpIfNeeded() {
+        guard pumpTask == nil else { return }
+        let stream = envelopes
+        pumpTask = _Concurrency.Task { [weak self] in
+            for await envelope in stream {
+                guard let self else { return }
+                await self.route(envelope)
             }
+            await self?.finishAllRoutes(error: nil)
         }
     }
 }

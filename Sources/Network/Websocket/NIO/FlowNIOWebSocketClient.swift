@@ -163,6 +163,32 @@ public final class FlowNIOWebSocketClient: @unchecked Sendable {
         try await channel.writeAndFlush(frame)
     }
 
+    /// Sends `{"action":"unsubscribe","subscription_id":...}`. No-op when disconnected.
+    public func sendUnsubscribe(subscriptionId: String) async throws {
+        guard let channel = channel else { return }
+        let request = Flow.WebSocketSubscribeRequest<Flow.WebSocketEventsArguments>(
+            id: subscriptionId,
+            action: .unsubscribe,
+            topic: nil,
+            arguments: nil
+        )
+        let data = try JSONEncoder().encode(request)
+        var buffer = channel.allocator.buffer(capacity: data.count)
+        buffer.writeBytes(data)
+        let maskKey = WebSocketMaskingKey((0 ..< 4).map { _ in UInt8.random(in: 0 ... 255) })
+        let frame = WebSocketFrame(
+            fin: true,
+            rsv1: false,
+            rsv2: false,
+            rsv3: false,
+            opcode: .text,
+            maskKey: maskKey,
+            data: buffer,
+            extensionData: nil
+        )
+        try await channel.writeAndFlush(frame)
+    }
+
     // MARK: - Internal connection helper
 
     private func connectWebSocket(to url: URL) async throws -> Channel {
