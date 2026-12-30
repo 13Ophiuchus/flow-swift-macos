@@ -30,6 +30,8 @@ public enum FlowSystemContracts {
                 "FlowToken": "0x1654653399040a61",
                 "FlowTransactionScheduler": "0xe467b9dd11fa00df",
                 "FlowTransactionSchedulerUtils": "0xe467b9dd11fa00df",
+                "FlowCron": "0x6dec6e64a13b881e",
+                "FlowCronUtils": "0x6dec6e64a13b881e",
             ]
         case .testnet:
             return [
@@ -37,6 +39,8 @@ public enum FlowSystemContracts {
                 "FlowToken": "0x7e60df042a9c0868",
                 "FlowTransactionScheduler": "0x8c5303eaa26202d6",
                 "FlowTransactionSchedulerUtils": "0x8c5303eaa26202d6",
+                "FlowCron": "0x5cbfdec870ee216d",
+                "FlowCronUtils": "0x5cbfdec870ee216d",
             ]
         case .emulator:
             return [
