@@ -92,12 +92,53 @@ public extension Flow {
         public let topic: WebSocketTopic?
         public let payload: TransactionStatusBody?
         public let error: WebSocketErrorBody?
+        /// Decoded payload of an `events` topic message (nil for other topics).
+        public let eventsPayload: WebSocketEventsPayload?
+        /// Set when an `events` message arrived but its payload failed to decode.
+        public let eventsDecodeError: String?
 
         enum CodingKeys: String, CodingKey {
             case id = "subscription_id"
             case topic
             case payload
             case error
+        }
+
+        public init(
+            id: String?,
+            topic: WebSocketTopic?,
+            payload: TransactionStatusBody?,
+            error: WebSocketErrorBody?,
+            eventsPayload: WebSocketEventsPayload? = nil,
+            eventsDecodeError: String? = nil
+        ) {
+            self.id = id
+            self.topic = topic
+            self.payload = payload
+            self.error = error
+            self.eventsPayload = eventsPayload
+            self.eventsDecodeError = eventsDecodeError
+        }
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            id = try container.decodeIfPresent(String.self, forKey: .id)
+            topic = try container.decodeIfPresent(WebSocketTopic.self, forKey: .topic)
+            error = try container.decodeIfPresent(WebSocketErrorBody.self, forKey: .error)
+            if topic == .events {
+                payload = nil
+                do {
+                    eventsPayload = try container.decodeIfPresent(WebSocketEventsPayload.self, forKey: .payload)
+                    eventsDecodeError = nil
+                } catch {
+                    eventsPayload = nil
+                    eventsDecodeError = String(describing: error)
+                }
+            } else {
+                payload = try container.decodeIfPresent(TransactionStatusBody.self, forKey: .payload)
+                eventsPayload = nil
+                eventsDecodeError = nil
+            }
         }
 
         public var transactionStatusPayload: TransactionStatusBody? {
