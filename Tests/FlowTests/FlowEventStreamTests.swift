@@ -47,10 +47,12 @@ struct FlowEventFilterTests {
         )
         let args = filter.arguments(startBlockHeight: 123, startBlockID: nil, heartbeatInterval: 10)
         let data = try JSONEncoder().encode(args)
-        let dict = try #require(try JSONSerialization.jsonObject(with: data) as? [String: String])
-        #expect(dict["event_types"] == "A.7e60df042a9c0868.FlowToken.TokensWithdrawn,flow.AccountCreated")
-        #expect(dict["start_block_height"] == "123")
-        #expect(dict["heartbeat_interval"] == "10")
+        let dict = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+        #expect(dict["event_types"] as? [String] == [
+            "A.7e60df042a9c0868.FlowToken.TokensWithdrawn", "flow.AccountCreated",
+        ])
+        #expect(dict["start_block_height"] as? String == "123")
+        #expect(dict["heartbeat_interval"] as? String == "10")
         #expect(dict["addresses"] == nil)
         #expect(dict["contracts"] == nil)
     }
