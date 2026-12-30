@@ -90,15 +90,11 @@ public enum UserAgent {
     }()
 
     /// eg. iOS/10.1 or macOS/14.2.1
-    // PATCHED: main-actor isolation fix for Swift 6 strict concurrency
+    // Uses ProcessInfo (thread-safe) instead of UIDevice, which is main-actor isolated.
     static let deviceVersion: String = {
         #if os(iOS)
-            return MainActor.assumeIsolated {
-                let currentDevice = UIDevice.current
-                let name = currentDevice.systemName.isEmpty ? "iOS" : currentDevice.systemName
-                let version = currentDevice.systemVersion.isEmpty ? "0.0" : currentDevice.systemVersion
-                return "\(name)/\(version)"
-            }
+            let v = ProcessInfo.processInfo.operatingSystemVersion
+            return "iOS/\(v.majorVersion).\(v.minorVersion).\(v.patchVersion)"
         #elseif os(macOS)
             let info = ProcessInfo.processInfo
             let major = info.operatingSystemVersion.majorVersion
