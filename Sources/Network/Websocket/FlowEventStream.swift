@@ -52,9 +52,9 @@ public struct FlowEventFilter: Sendable, Equatable {
         heartbeatInterval: UInt64?
     ) -> Flow.WebSocketEventsArguments {
         Flow.WebSocketEventsArguments(
-            eventTypes: eventTypes.isEmpty ? nil : eventTypes.joined(separator: ","),
-            addresses: addresses.isEmpty ? nil : addresses.joined(separator: ","),
-            contracts: contracts.isEmpty ? nil : contracts.joined(separator: ","),
+            eventTypes: eventTypes.isEmpty ? nil : eventTypes,
+            addresses: addresses.isEmpty ? nil : addresses,
+            contracts: contracts.isEmpty ? nil : contracts,
             startBlockHeight: startBlockHeight.map(String.init),
             startBlockId: startBlockID,
             heartbeatInterval: heartbeatInterval.map(String.init)
@@ -105,9 +105,9 @@ public struct FlowEventFilter: Sendable, Equatable {
 public extension Flow {
     /// Arguments of an `events` subscription (WebSocket field names).
     struct WebSocketEventsArguments: Encodable, Sendable, Equatable {
-        public let eventTypes: String?
-        public let addresses: String?
-        public let contracts: String?
+        public let eventTypes: [String]?
+        public let addresses: [String]?
+        public let contracts: [String]?
         public let startBlockHeight: String?
         public let startBlockId: String?
         public let heartbeatInterval: String?
@@ -122,9 +122,9 @@ public extension Flow {
         }
 
         public init(
-            eventTypes: String? = nil,
-            addresses: String? = nil,
-            contracts: String? = nil,
+            eventTypes: [String]? = nil,
+            addresses: [String]? = nil,
+            contracts: [String]? = nil,
             startBlockHeight: String? = nil,
             startBlockId: String? = nil,
             heartbeatInterval: String? = nil

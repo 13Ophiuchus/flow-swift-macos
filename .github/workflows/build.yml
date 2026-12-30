@@ -55,4 +55,4 @@ jobs:
       - name: Diagnose API breaking changes
         env:
           BASE_REF: ${{ github.base_ref }}
-        run: swift package diagnose-api-breaking-changes "origin/$BASE_REF"
+        run: swift package diagnose-api-breaking-changes "origin/$BASE_REF" --breakage-allowlist-path .github/api-breakage-allowlist.txt
