@@ -1,22 +1,27 @@
 name: Docs
 
 on:
-  push:
-    branches:
-      - dev
-    paths:
-      - 'Package.swift'
-      - '.jazzy.yaml'
-      - 'Sources/**'
   workflow_dispatch:
+  schedule:
+    - cron: '0 14 1 * *'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: docs-update
+  cancel-in-progress: false
 
 jobs:
   generate-docs:
-    runs-on:  macos-latest
+    runs-on: macos-latest
 
     steps:
-      - name: Checkout
+      - name: Checkout main
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
@@ -30,11 +35,25 @@ jobs:
       - name: Generate docs
         run: Scripts/generate_docs.sh
 
-      - name: Commit docs
-        if: github.ref == 'refs/heads/dev'
+      - name: Open PR if docs changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          if [ -z "$(git status --porcelain docs)" ]; then
+            echo "No docs changes"
+            exit 0
+          fi
+          BRANCH="docs/auto-update"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
           git add docs
-          git commit -m "Update docs" || echo "No changes"
-          git push
+          git commit -m "docs: regenerate Jazzy API docs"
+          git push --force origin "$BRANCH"
+          if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')" ]; then
+            gh pr create --base main --head "$BRANCH" \
+              --title "docs: regenerate Jazzy API docs" \
+              --body "Automated regeneration via Scripts/generate_docs.sh."
+          else
+            echo "PR already open for $BRANCH"
+          fi
