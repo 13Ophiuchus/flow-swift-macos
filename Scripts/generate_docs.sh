@@ -23,7 +23,12 @@ SWIFT_TOOLS_VERSION=$(
 echo "==> Using Swift version ${SWIFT_TOOLS_VERSION} from Package.swift"
 
 # 3. Build docs with Jazzy (config from .jazzy.yaml)
-JAZZY_CMD=(bundle exec jazzy --swift-version "${SWIFT_TOOLS_VERSION}")
+# Jazzy matches --swift-version against the installed compiler, not the
+# package's swift-tools-version (a minimum). Allow an override via env.
+COMPILER_VERSION=$(xcrun swift --version 2>/dev/null | grep -Eo 'Swift version [0-9]+(\.[0-9]+)*' | head -1 | awk '{print $3}')
+SWIFT_VERSION="${JAZZY_SWIFT_VERSION:-${COMPILER_VERSION:-${SWIFT_TOOLS_VERSION}}}"
+
+JAZZY_CMD=(bundle exec jazzy --swift-version "${SWIFT_VERSION}")
 
 echo "==> Running: ${JAZZY_CMD[*]}"
 "${JAZZY_CMD[@]}"
