@@ -30,9 +30,6 @@ public actor FlowWebSocketCenter {
     private let envelopeContinuation: AsyncStream<Flow.WebSocketEnvelope>.Continuation
     public let envelopes: AsyncStream<Flow.WebSocketEnvelope>
 
-    private static let defaultAddressesJSONPath: String =
-        "/Users/nicreich/flow-swift-macos/Sources/Cadence/addresses.json"
-
     // MARK: - Subscription routing
 
     struct Route: Sendable {
@@ -56,11 +53,9 @@ public actor FlowWebSocketCenter {
         if let nioClient {
             self.nioClient = nioClient
         } else {
-            let client = try? FlowNIOWebSocketClient(
-                addressesJSONPath: Self.defaultAddressesJSONPath,
-                onEnvelope: deliver
-            )
-            self.nioClient = client ?? FlowNIOWebSocketClient(
+            // No accounts to preload by default. (addresses.json is a contract-name
+            // map, not an account list, so it must not be loaded here.)
+            self.nioClient = FlowNIOWebSocketClient(
                 addresses: [],
                 group: MultiThreadedEventLoopGroup(numberOfThreads: System.coreCount),
                 configActor: .shared,
