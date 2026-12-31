@@ -54,6 +54,14 @@ public enum FlowSystemContracts {
         }
     }
 
+    private static func normalizedAddress(_ raw: String) throws -> String {
+        let hex = raw.hasPrefix("0x") ? String(raw.dropFirst(2)) : raw
+        guard !hex.isEmpty, hex.count <= 16, hex.allSatisfy(\.isHexDigit) else {
+            throw Flow.FError.customError(msg: "Invalid contract address override: \(raw)")
+        }
+        return "0x" + hex.lowercased()
+    }
+
     /// Address (with `0x` prefix) of a known contract on a supported chain.
     public static func address(of contract: String, on chainID: Flow.ChainID) -> String? {
         table(for: chainID)?[contract]
@@ -65,14 +73,27 @@ public enum FlowSystemContracts {
         in cadence: String,
         for chainID: Flow.ChainID
     ) throws -> String {
+        try resolveStringImports(in: cadence, for: chainID, overrides: [:])
+    }
+
+    /// Same as above, but `overrides` (contract name to address) take precedence
+    /// over the built-in table. Use this for contracts without a fixed address,
+    /// such as FlowCron on a local emulator.
+    public static func resolveStringImports(
+        in cadence: String,
+        for chainID: Flow.ChainID,
+        overrides: [String: String]
+    ) throws -> String {
         var result = cadence
-        if let table = table(for: chainID) {
-            for (name, address) in table {
-                result = result.replacingOccurrences(
-                    of: "import \"\(name)\"",
-                    with: "import \(name) from \(address)"
-                )
-            }
+        var merged = table(for: chainID) ?? [:]
+        for (name, raw) in overrides {
+            merged[name] = try normalizedAddress(raw)
+        }
+        for (name, address) in merged {
+            result = result.replacingOccurrences(
+                of: "import \"\(name)\"",
+                with: "import \(name) from \(address)"
+            )
         }
         if result.contains("import \"") {
             throw Flow.FError.customError(

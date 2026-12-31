@@ -312,6 +312,27 @@ public extension Flow {
         proposerKey: Flow.TransactionProposalKey,
         limit: UInt64 = 9999
     ) async throws -> Flow.Transaction {
+        try await buildCronOperation(
+            operation,
+            chainID: chainID,
+            payer: payer,
+            proposerKey: proposerKey,
+            limit: limit,
+            contractOverrides: [:]
+        )
+    }
+
+    /// Builds an unsigned FlowCron management transaction with explicit contract
+    /// addresses, e.g. `["FlowCron": addr, "FlowCronUtils": addr]` for a local
+    /// emulator where flow-cron was deployed with `flow project deploy`.
+    func buildCronOperation(
+        _ operation: FlowCronOperation,
+        chainID: Flow.ChainID? = nil,
+        payer: Flow.Address,
+        proposerKey: Flow.TransactionProposalKey,
+        limit: UInt64 = 9999,
+        contractOverrides: [String: String]
+    ) async throws -> Flow.Transaction {
         let resolvedChainID: Flow.ChainID
         if let chainID {
             resolvedChainID = chainID
@@ -320,7 +341,8 @@ public extension Flow {
         }
         let script = try FlowSystemContracts.resolveStringImports(
             in: operation.cadence,
-            for: resolvedChainID
+            for: resolvedChainID,
+            overrides: contractOverrides
         )
         return try await buildTransaction(
             chainID: resolvedChainID,
