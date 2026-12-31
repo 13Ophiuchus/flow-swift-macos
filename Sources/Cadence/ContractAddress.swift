@@ -40,13 +40,16 @@ public final class ContractAddressRegister {
 
         var result = script
         for (name, address) in map {
-            let pattern = "import \(name) from "
-            if result.contains(pattern) {
-                result = result.replacingOccurrences(
-                    of: "\(pattern)0x",
-                    with: "\(pattern)0x\(address)"
-                )
-            }
+            let normalized = address.hasPrefix("0x") ? address : "0x" + address
+            let pattern = "(import\\s+\(NSRegularExpression.escapedPattern(for: name))\\s+from\\s+)\\S+"
+            guard let regex = try? NSRegularExpression(pattern: pattern) else { continue }
+            let range = NSRange(result.startIndex..., in: result)
+            result = regex.stringByReplacingMatches(
+                in: result,
+                options: [],
+                range: range,
+                withTemplate: "$1" + NSRegularExpression.escapedTemplate(for: normalized)
+            )
         }
         return result
     }
