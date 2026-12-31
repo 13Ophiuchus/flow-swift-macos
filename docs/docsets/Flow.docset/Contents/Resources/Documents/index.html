@@ -16,7 +16,7 @@
     <a title="Flow  Reference"></a>
     <header>
       <div class="content-wrapper">
-        <p><a href="index.html">Flow Docs</a> (36% documented)</p>
+        <p><a href="index.html">Flow Docs</a> (31% documented)</p>
         <div class="header-right">
           <form role="search" action="search.json">
             <input type="text" placeholder="Search documentation" data-typeahead>
@@ -36,13 +36,19 @@
             <a href="Actors.html">Actors</a>
             <ul class="nav-group-tasks">
               <li class="nav-group-task">
+                <a href="Actors/BatchProcessor.html">BatchProcessor</a>
+              </li>
+              <li class="nav-group-task">
                 <a href="Actors/CadenceLoaderActor.html">CadenceLoaderActor</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="Actors/ContractAddressRegisterActor.html">ContractAddressRegisterActor</a>
               </li>
               <li class="nav-group-task">
                 <a href="Actors/FlowAccessActor.html">FlowAccessActor</a>
               </li>
               <li class="nav-group-task">
-                <a href="Actors/FlowActor.html">FlowActor</a>
+                <a href="Actors/FlowActorImpl.html">FlowActorImpl</a>
               </li>
               <li class="nav-group-task">
                 <a href="Actors/FlowConfigActor.html">FlowConfigActor</a>
@@ -57,10 +63,16 @@
                 <a href="Actors/FlowLogActor.html">FlowLogActor</a>
               </li>
               <li class="nav-group-task">
+                <a href="Actors/FlowParallelClient.html">FlowParallelClient</a>
+              </li>
+              <li class="nav-group-task">
                 <a href="Actors/FlowWebSocketCenter.html">FlowWebSocketCenter</a>
               </li>
               <li class="nav-group-task">
                 <a href="Actors/FlowWebsocketActor.html">FlowWebsocketActor</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="Actors/KeychainKeyStore.html">KeychainKeyStore</a>
               </li>
             </ul>
           </li>
@@ -131,6 +143,9 @@
                 <a href="Classes/Flow/FError.html">– FError</a>
               </li>
               <li class="nav-group-task">
+                <a href="Classes/Flow/ScriptResponse.html">– ScriptResponse</a>
+              </li>
+              <li class="nav-group-task">
                 <a href="Classes/Flow/Account.html">– Account</a>
               </li>
               <li class="nav-group-task">
@@ -182,9 +197,6 @@
                 <a href="Classes/Flow/Script.html">– Script</a>
               </li>
               <li class="nav-group-task">
-                <a href="Classes/Flow/ScriptResponse.html">– ScriptResponse</a>
-              </li>
-              <li class="nav-group-task">
                 <a href="Classes/Flow/Signature.html">– Signature</a>
               </li>
               <li class="nav-group-task">
@@ -225,6 +237,18 @@
               </li>
               <li class="nav-group-task">
                 <a href="Classes/Flow.html#/s:4FlowAAC21TransactionIdResponseV">– TransactionIdResponse</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="Classes/Flow/DecodedEvent.html">– DecodedEvent</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="Classes/Flow/EventStreamBlock.html">– EventStreamBlock</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="Classes/Flow/WebSocketEventsArguments.html">– WebSocketEventsArguments</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="Classes/Flow/WebSocketEventsPayload.html">– WebSocketEventsPayload</a>
               </li>
               <li class="nav-group-task">
                 <a href="Classes/Flow/PublisherEvent.html">– PublisherEvent</a>
@@ -278,6 +302,15 @@
                 <a href="Classes/Flow/WebSocketTopicResponse.html">– WebSocketTopicResponse</a>
               </li>
               <li class="nav-group-task">
+                <a href="Classes/Flow/WebSocketErrorBody.html">– WebSocketErrorBody</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="Classes/Flow/WebSocketEnvelope.html">– WebSocketEnvelope</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="Classes/Flow/TransactionStatusBody.html">– TransactionStatusBody</a>
+              </li>
+              <li class="nav-group-task">
                 <a href="Classes/FlowLogger.html">FlowLogger</a>
               </li>
               <li class="nav-group-task">
@@ -295,7 +328,28 @@
                 <a href="Enums/FCLFlow.html">FCLFlow</a>
               </li>
               <li class="nav-group-task">
-                <a href="Enums.html#/s:4Flow0A6ActorsO">FlowActors</a>
+                <a href="Enums/FlowAccountKeyHashAlgorithm.html">FlowAccountKeyHashAlgorithm</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="Enums/FlowAccountKeySignatureAlgorithm.html">FlowAccountKeySignatureAlgorithm</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="Enums/FlowAccountOperation.html">FlowAccountOperation</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="Enums/FlowActors.html">FlowActors</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="Enums/FlowAddressLoader.html">FlowAddressLoader</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="Enums/FlowAddressesLoader.html">FlowAddressesLoader</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="Enums/FlowCronOperation.html">FlowCronOperation</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="Enums/FlowCrypto.html">FlowCrypto</a>
               </li>
               <li class="nav-group-task">
                 <a href="Enums/FlowLogLevel.html">FlowLogLevel</a>
@@ -304,19 +358,31 @@
                 <a href="Enums/FlowRPCMethod.html">FlowRPCMethod</a>
               </li>
               <li class="nav-group-task">
+                <a href="Enums/FlowSchedulePriority.html">FlowSchedulePriority</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="Enums/FlowScheduledTransactionOperation.html">FlowScheduledTransactionOperation</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="Enums/FlowSystemContracts.html">FlowSystemContracts</a>
+              </li>
+              <li class="nav-group-task">
                 <a href="Enums/FlowWebSocketUpgradeEvent.html">FlowWebSocketUpgradeEvent</a>
               </li>
               <li class="nav-group-task">
                 <a href="Enums/FvmErrorCode.html">FvmErrorCode</a>
               </li>
               <li class="nav-group-task">
+                <a href="Enums/HTTPTask.html">HTTPTask</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="Enums/KeychainKeyStoreError.html">KeychainKeyStoreError</a>
+              </li>
+              <li class="nav-group-task">
                 <a href="Enums/Method.html">Method</a>
               </li>
               <li class="nav-group-task">
                 <a href="Enums/RLP.html">RLP</a>
-              </li>
-              <li class="nav-group-task">
-                <a href="Enums/Task.html">Task</a>
               </li>
               <li class="nav-group-task">
                 <a href="Enums/TimeoutEvent.html">TimeoutEvent</a>
@@ -337,6 +403,9 @@
               </li>
               <li class="nav-group-task">
                 <a href="Extensions/AsyncSequence.html">AsyncSequence</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="Extensions/AsyncThrowingStream.html">AsyncThrowingStream</a>
               </li>
               <li class="nav-group-task">
                 <a href="Extensions/Data.html">Data</a>
@@ -450,19 +519,55 @@
                 <a href="Structs/AnyEncodable.html">AnyEncodable</a>
               </li>
               <li class="nav-group-task">
+                <a href="Structs/CadenceValue.html">CadenceValue</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="Structs/CadenceValue/Entry.html">– Entry</a>
+              </li>
+              <li class="nav-group-task">
                 <a href="Structs/ConsoleLogger.html">ConsoleLogger</a>
               </li>
               <li class="nav-group-task">
                 <a href="Structs/FinishedWithoutValueError.html">FinishedWithoutValueError</a>
               </li>
               <li class="nav-group-task">
-                <a href="Structs/FlowWebSocketSubscriptionKey.html">FlowWebSocketSubscriptionKey</a>
+                <a href="Structs/FlowAccountService.html">FlowAccountService</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="Structs/FlowActor.html">FlowActor</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="Structs/FlowAddressListFile.html">FlowAddressListFile</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="Structs/FlowAddressesFile.html">FlowAddressesFile</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="Structs/FlowContractAddressMapFile.html">FlowContractAddressMapFile</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="Structs/FlowContractAddressMapFile/NetworkMap.html">– NetworkMap</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="Structs/FlowCronExpression.html">FlowCronExpression</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="Structs/FlowEventFilter.html">FlowEventFilter</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="Structs/FlowScriptTemplate.html">FlowScriptTemplate</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="Structs/KeychainFlowSigner.html">KeychainFlowSigner</a>
               </li>
               <li class="nav-group-task">
                 <a href="Structs/NIOTransport.html">NIOTransport</a>
               </li>
               <li class="nav-group-task">
                 <a href="Structs/P256FlowSigner.html">P256FlowSigner</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="Structs/ScriptExecutionResult.html">ScriptExecutionResult</a>
               </li>
               <li class="nav-group-task">
                 <a href="Structs/TimeoutAsyncSequence.html">TimeoutAsyncSequence</a>
@@ -484,6 +589,12 @@
               <li class="nav-group-task">
                 <a href="Typealiases.html#/s:4Flow0A4Dataa">FlowData</a>
               </li>
+              <li class="nav-group-task">
+                <a href="Typealiases.html#/s:4Flow0A15ScriptInspectora">FlowScriptInspector</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="Typealiases.html#/s:4Flow0A17TransactionSendera">FlowTransactionSender</a>
+              </li>
             </ul>
           </li>
         </ul>
@@ -492,105 +603,131 @@
         <section>
           <section class="section">
             
-            <pre class="highlight markdown"><code><span class="gh"># flow-swift (Swift 6 &amp; Swift Testing Migration)</span>
+            <h1 id='flow-swift-swift-6-amp-swift-testing-migration' class='heading'>flow-swift (Swift 6 &amp; Swift Testing Migration)</h1>
 
-This fork updates the original Outblock <span class="sb">`flow-swift`</span> SDK and tests for Swift 6, modern concurrency, and Swift Testing. It focuses on safety, test reliability, and compatibility with current Flow tooling and APIs.
+<p>This fork updates the original Outblock <code>flow-swift</code> SDK and tests for Swift 6, modern concurrency, and Swift Testing. It focuses on safety, test reliability, and compatibility with current Flow tooling and APIs.</p>
+<h2 id='what-s-new' class='heading'>What’s New</h2>
+<h3 id='1-swift-6-concurrency-amp-actors' class='heading'>1. Swift 6 Concurrency &amp; Actors</h3>
 
-<span class="gu">## What’s New</span>
+<ul>
+<li><p>Actor-based WebSocket center  </p>
 
-<span class="gu">### 1. Swift 6 Concurrency &amp; Actors</span>
-<span class="p">
--</span> Actor-based WebSocket center  
-<span class="p">  -</span> Introduced a WebSocket coordination actor that manages NIO-based subscriptions for transaction status streams.  
-<span class="p">  -</span> Uses <span class="sb">`AsyncThrowingStream&lt;Flow.WebSocketTopicResponse&lt;Flow.WSTransactionResponse&gt;, Error&gt;.Continuation`</span> per <span class="sb">`Flow.ID`</span> to bridge NIO callbacks into structured async streams.
-<span class="p">
--</span> Transaction status waiting APIs  
-<span class="p">  -</span> Added helpers like:
-<span class="p">    -</span> <span class="sb">`once(status: Flow.Transaction.Status, timeout: TimeInterval = 60) async throws -&gt; Flow.TransactionResult`</span> on <span class="sb">`Flow.ID`</span>.  
-<span class="p">  -</span> Internally, this uses <span class="sb">`AsyncThrowingStream`</span> and task groups to:
-<span class="p">    -</span> Listen for WebSocket updates.
-<span class="p">    -</span> Enforce timeouts.
-<span class="p">    -</span> Cancel remaining work after a result is obtained.
-<span class="p">
--</span> Sendable coverage  
-<span class="p">  -</span> Marked core models as <span class="sb">`Sendable`</span> where correct, including:
-<span class="p">    -</span> Transaction-related WebSocket response types.
-<span class="p">    -</span> Value and argument container types used across tasks and actors.
+<ul>
+<li>Introduced a WebSocket coordination actor that manages NIO-based subscriptions for transaction status streams.<br></li>
+<li>Uses <code>AsyncThrowingStream&lt;Flow.WebSocketTopicResponse&lt;Flow.WSTransactionResponse&gt;, Error&gt;.Continuation</code> per <code><a href="Classes/Flow/ID.html">Flow.ID</a></code> to bridge NIO callbacks into structured async streams.</li>
+</ul></li>
+<li><p>Transaction status waiting APIs  </p>
 
-<span class="gu">### 2. Swift Testing Migration</span>
+<ul>
+<li>Added helpers like:</li>
+<li><code>once(status: Flow.Transaction.Status, timeout: TimeInterval = 60) async throws -&gt; Flow.TransactionResult</code> on <code><a href="Classes/Flow/ID.html">Flow.ID</a></code>.<br></li>
+<li>Internally, this uses <code>AsyncThrowingStream</code> and task groups to:</li>
+<li>Listen for WebSocket updates.</li>
+<li>Enforce timeouts.</li>
+<li>Cancel remaining work after a result is obtained.</li>
+</ul></li>
+<li><p>Sendable coverage  </p>
 
-All XCTest-based tests were migrated to the new Swift Testing APIs:
-<span class="p">
--</span> <span class="sb">`@Suite`</span> instead of <span class="sb">`XCTestCase`</span>.
-<span class="p">-</span> <span class="sb">`@Test("description")`</span> instead of <span class="sb">`func testXYZ()`</span>.
-<span class="p">-</span> <span class="sb">`#expect(...)`</span> assertions instead of <span class="sb">`XCTAssert*`</span>.
+<ul>
+<li>Marked core models as <code>Sendable</code> where correct, including:</li>
+<li>Transaction-related WebSocket response types.</li>
+<li>Value and argument container types used across tasks and actors.</li>
+</ul></li>
+</ul>
+<h3 id='2-swift-testing-migration' class='heading'>2. Swift Testing Migration</h3>
 
-Updated suites include (non-exhaustive):
-<span class="p">
--</span> <span class="sb">`FlowAccessAPIOnTestnetTests`</span>
-<span class="p">-</span> <span class="sb">`FlowOperationTests`</span> (with legacy examples preserved but disabled)
-<span class="p">-</span> <span class="sb">`CadenceTargetTests`</span>
-<span class="p">-</span> <span class="sb">`RLPTests`</span>
+<p>All XCTest-based tests were migrated to the new Swift Testing APIs:</p>
 
-<span class="gu">### 3. API &amp; DSL Adjustments</span>
-<span class="p">
--</span> Transaction builder DSL  
-<span class="p">  -</span> Transaction construction now uses a clearer builder style:
-<span class="p">    -</span> <span class="sb">`cadence { """ ... """ }`</span>
-<span class="p">    -</span> <span class="sb">`proposer { Flow.TransactionProposalKey(...) }`</span>
-<span class="p">    -</span> <span class="sb">`payer { Flow.Address(...) }`</span>
-<span class="p">    -</span> <span class="sb">`authorizers { [...] }`</span>
-<span class="p">    -</span> <span class="sb">`arguments { [Flow.Argument(...), ...] }`</span>
-<span class="p">    -</span> <span class="sb">`gasLimit { 1000 }`</span>
-<span class="p">  -</span> Builders are compatible with Swift 6’s stricter closure isolation rules.
-<span class="p">
--</span> Flow.Argument &amp; Cadence values  
-<span class="p">  -</span> <span class="sb">`Flow.Argument`</span> retains initializers that wrap Cadence values, while avoiding leaking internal representation types into the public API.  
-<span class="p">  -</span> Conversion helpers are available internally to map between Cadence values and arguments, but callers typically work directly with <span class="sb">`Flow.Argument`</span> and the DSL.
-<span class="p">
--</span> Cadence target tests  
-<span class="p">  -</span> <span class="sb">`CadenceTargetTests`</span> now uses an explicit enum-based target description without relying on reflection.  
-<span class="p">  -</span> Arguments are explicitly constructed per case, improving clarity and type safety.
+<ul>
+<li><code>@Suite</code> instead of <code>XCTestCase</code>.</li>
+<li><code>@Test(&quot;description&quot;)</code> instead of <code>func testXYZ()</code>.</li>
+<li><code>#expect(...)</code> assertions instead of <code>XCTAssert*</code>.</li>
+</ul>
 
-<span class="gu">### 4. Access Control &amp; Safety Tightening</span>
-<span class="p">
--</span> Cadence model types and conversion utilities remain internal to the SDK, so they do not appear in the public API.  
-<span class="p">-</span> Helpers that depend on internal representation types are kept internal to avoid access-control and ABI issues.  
-<span class="p">-</span> Public surface area exposes stable, high-level types (e.g., <span class="sb">`Flow.Argument`</span>, <span class="sb">`Flow.Address`</span>, <span class="sb">`Flow.Transaction`</span>) instead of low-level Cadence internals.
+<p>Updated suites include (non-exhaustive):</p>
 
-<span class="gu">### 5. RLP &amp; Transaction Encoding Tests</span>
-<span class="p">
--</span> <span class="sb">`RLPTests`</span> were modernized for Swift 6:
-<span class="p">  -</span> Fixed issues where mutating helpers were called on immutable values by introducing local mutable copies when necessary.
-<span class="p">  -</span> Preserved all original RLP expectations, ensuring transaction encoding remains compatible with Flow nodes.
+<ul>
+<li><code>FlowAccessAPIOnTestnetTests</code></li>
+<li><code>FlowOperationTests</code> (with legacy examples preserved but disabled)</li>
+<li><code>CadenceTargetTests</code></li>
+<li><code>RLPTests</code></li>
+</ul>
+<h3 id='3-api-amp-dsl-adjustments' class='heading'>3. API &amp; DSL Adjustments</h3>
 
-<span class="gu">## What Was Removed or Disabled</span>
-<span class="p">
--</span> Legacy high-level transaction helpers on <span class="sb">`Flow`</span>  
-<span class="p">  -</span> Methods like <span class="sb">`addContractToAccount`</span>, <span class="sb">`removeAccountKeyByIndex`</span>, <span class="sb">`addKeyToAccount`</span>, <span class="sb">`createAccount(...)`</span>, <span class="sb">`updateContractOfAccount`</span>, <span class="sb">`removeContractFromAccount`</span>, and <span class="sb">`verifyUserSignature(...)`</span> are no longer exposed on the main <span class="sb">`Flow`</span> type.  
-<span class="p">  -</span> Tests that referenced these helpers have been converted into commented examples inside <span class="sb">`FlowOperationTests`</span>:
-<span class="p">    -</span> They remain as documentation for how to implement these flows.
-<span class="p">    -</span> They can be reintroduced or reimplemented using the new transaction builder DSL as needed.
-<span class="p">
--</span> Reflection-based test plumbing  
-<span class="p">  -</span> Reflection-based helper types previously used to derive arguments (e.g., via <span class="sb">`Mirror`</span>) are no longer used in public-facing tests.  
-<span class="p">  -</span> Tests now wire arguments explicitly for clarity and compatibility with Swift 6.
+<ul>
+<li><p>Transaction builder DSL  </p>
 
-<span class="gu">## Installation</span>
+<ul>
+<li>Transaction construction now uses a clearer builder style:</li>
+<li><code>cadence { &quot;&quot;&quot; ... &quot;&quot;&quot; }</code></li>
+<li><code>proposer { Flow.TransactionProposalKey(...) }</code></li>
+<li><code>payer { Flow.Address(...) }</code></li>
+<li><code>authorizers { [...] }</code></li>
+<li><code>arguments { [Flow.Argument(...), ...] }</code></li>
+<li><code>gasLimit { 1000 }</code></li>
+<li>Builders are compatible with Swift 6’s stricter closure isolation rules.</li>
+</ul></li>
+<li><p>Flow.Argument &amp; Cadence values  </p>
 
-<span class="gu">### Requirements</span>
-<span class="p">
--</span> Swift 6 toolchain (or the latest Swift that supports Swift Testing and stricter concurrency checks).  
-<span class="p">-</span> macOS with Xcode 16+ (or a matching Swift toolchain on another platform).  
-<span class="p">-</span> Network access to Flow testnet/mainnet for integration tests.
+<ul>
+<li><code><a href="Classes/Flow/Argument.html">Flow.Argument</a></code> retains initializers that wrap Cadence values, while avoiding leaking internal representation types into the public API.<br></li>
+<li>Conversion helpers are available internally to map between Cadence values and arguments, but callers typically work directly with <code><a href="Classes/Flow/Argument.html">Flow.Argument</a></code> and the DSL.</li>
+</ul></li>
+<li><p>Cadence target tests  </p>
 
-<span class="gu">### Using Swift Package Manager</span>
+<ul>
+<li><code>CadenceTargetTests</code> now uses an explicit enum-based target description without relying on reflection.<br></li>
+<li>Arguments are explicitly constructed per case, improving clarity and type safety.</li>
+</ul></li>
+</ul>
+<h3 id='4-access-control-amp-safety-tightening' class='heading'>4. Access Control &amp; Safety Tightening</h3>
 
-Add the package to <span class="sb">`Package.swift`</span>:
+<ul>
+<li>Cadence model types and conversion utilities remain internal to the SDK, so they do not appear in the public API.<br></li>
+<li>Helpers that depend on internal representation types are kept internal to avoid access-control and ABI issues.<br></li>
+<li>Public surface area exposes stable, high-level types (e.g., <code><a href="Classes/Flow/Argument.html">Flow.Argument</a></code>, <code><a href="Classes/Flow/Address.html">Flow.Address</a></code>, <code><a href="Classes/Flow/Transaction.html">Flow.Transaction</a></code>) instead of low-level Cadence internals.</li>
+</ul>
+<h3 id='5-rlp-amp-transaction-encoding-tests' class='heading'>5. RLP &amp; Transaction Encoding Tests</h3>
 
-<span class="p">```</span><span class="nl">swift
-</span><span class="nv">dependencies</span><span class="p">:</span> <span class="p">[</span>
-    <span class="o">.</span><span class="nf">package</span><span class="p">(</span><span class="nv">url</span><span class="p">:</span> <span class="s">"https://github.com/&lt;your-org&gt;/flow-swift.git"</span><span class="p">,</span> <span class="nv">branch</span><span class="p">:</span> <span class="s">"main"</span><span class="p">)</span>
+<ul>
+<li><code>RLPTests</code> were modernized for Swift 6:
+
+<ul>
+<li>Fixed issues where mutating helpers were called on immutable values by introducing local mutable copies when necessary.</li>
+<li>Preserved all original RLP expectations, ensuring transaction encoding remains compatible with Flow nodes.</li>
+</ul></li>
+</ul>
+<h2 id='what-was-removed-or-disabled' class='heading'>What Was Removed or Disabled</h2>
+
+<ul>
+<li><p>Legacy high-level transaction helpers on <code><a href="Classes/Flow.html">Flow</a></code>  </p>
+
+<ul>
+<li>Methods like <code>addContractToAccount</code>, <code>removeAccountKeyByIndex</code>, <code>addKeyToAccount</code>, <code>createAccount(...)</code>, <code>updateContractOfAccount</code>, <code>removeContractFromAccount</code>, and <code>verifyUserSignature(...)</code> are no longer exposed on the main <code><a href="Classes/Flow.html">Flow</a></code> type.<br></li>
+<li>Tests that referenced these helpers have been converted into commented examples inside <code>FlowOperationTests</code>:</li>
+<li>They remain as documentation for how to implement these flows.</li>
+<li>They can be reintroduced or reimplemented using the new transaction builder DSL as needed.</li>
+</ul></li>
+<li><p>Reflection-based test plumbing  </p>
+
+<ul>
+<li>Reflection-based helper types previously used to derive arguments (e.g., via <code>Mirror</code>) are no longer used in public-facing tests.<br></li>
+<li>Tests now wire arguments explicitly for clarity and compatibility with Swift 6.</li>
+</ul></li>
+</ul>
+<h2 id='installation' class='heading'>Installation</h2>
+<h3 id='requirements' class='heading'>Requirements</h3>
+
+<ul>
+<li>Swift 6 toolchain (or the latest Swift that supports Swift Testing and stricter concurrency checks).<br></li>
+<li>macOS with Xcode 16+ (or a matching Swift toolchain on another platform).<br></li>
+<li>Network access to Flow testnet/mainnet for integration tests.</li>
+</ul>
+<h3 id='using-swift-package-manager' class='heading'>Using Swift Package Manager</h3>
+
+<p>Add the package to <code>Package.swift</code>:</p>
+<pre class="highlight swift"><code><span class="nv">dependencies</span><span class="p">:</span> <span class="p">[</span>
+    <span class="o">.</span><span class="nf">package</span><span class="p">(</span><span class="nv">url</span><span class="p">:</span> <span class="s">"https://github.com/13Ophiuchus/flow-swift-macos.git"</span><span class="p">,</span> <span class="nv">branch</span><span class="p">:</span> <span class="s">"main"</span><span class="p">)</span>
 <span class="p">]</span>
 </code></pre>
 
@@ -598,7 +735,7 @@ Add the package to <span class="sb">`Package.swift`</span>:
 <pre class="highlight swift"><code><span class="o">.</span><span class="nf">target</span><span class="p">(</span>
     <span class="nv">name</span><span class="p">:</span> <span class="s">"MyApp"</span><span class="p">,</span>
     <span class="nv">dependencies</span><span class="p">:</span> <span class="p">[</span>
-        <span class="o">.</span><span class="nf">product</span><span class="p">(</span><span class="nv">name</span><span class="p">:</span> <span class="s">"Flow"</span><span class="p">,</span> <span class="nv">package</span><span class="p">:</span> <span class="s">"flow-swift"</span><span class="p">)</span>
+        <span class="o">.</span><span class="nf">product</span><span class="p">(</span><span class="nv">name</span><span class="p">:</span> <span class="s">"Flow"</span><span class="p">,</span> <span class="nv">package</span><span class="p">:</span> <span class="s">"flow-swift-macos"</span><span class="p">)</span>
     <span class="p">]</span>
 <span class="p">)</span>
 </code></pre>
@@ -666,18 +803,15 @@ swift build
 <li><p>Tests as specification  </p>
 
 <ul>
-<li>Encoding tests (especially RLP) serve as a compatibility spec; do not change expected hex outputs unless you are intentionally changing encoding semantics and understand the implications for network compatibility.
-&ldquo;`</li>
+<li>Encoding tests (especially RLP) serve as a compatibility spec; do not change expected hex outputs unless you are intentionally changing encoding semantics and understand the implications for network compatibility.</li>
 </ul></li>
 </ul>
-
-<p>\</p>
 
           </section>
         </section>
         <section id="footer">
-          <p>&copy; 2026 <a class="link" href="" target="_blank" rel="external noopener"></a>. All rights reserved. (Last updated: 2026-03-26)</p>
-          <p>Generated by <a class="link" href="https://github.com/realm/jazzy" target="_blank" rel="external noopener">jazzy ♪♫ v0.15.4</a>, a <a class="link" href="https://realm.io" target="_blank" rel="external noopener">Realm</a> project.</p>
+          <p>&copy; 2026 <a class="link" href="" target="_blank" rel="external noopener"></a>. All rights reserved. (Last updated: 2026-12-31)</p>
+          <p>Generated by <a class="link" href="https://github.com/realm/jazzy" target="_blank" rel="external noopener">jazzy ♪♫ v0.15.5</a>, a <a class="link" href="https://realm.io" target="_blank" rel="external noopener">Realm</a> project.</p>
         </section>
       </article>
     </div>
