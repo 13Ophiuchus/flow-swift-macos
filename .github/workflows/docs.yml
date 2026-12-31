@@ -39,7 +39,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if [ -z "$(git status --porcelain docs)" ]; then
+          if [ -z "$(git status --porcelain -- docs ':(exclude)docs/docsets' ':(exclude)docs/undocumented.json')" ]; then
             echo "No docs changes"
             exit 0
           fi

@@ -9,3 +9,5 @@ DerivedData/
 Gemfile.lock
 vendor/bundle
 .bundle
+docs/undocumented.json
+docs/docsets/Flow.docset/Contents/Resources/Documents/undocumented.json
