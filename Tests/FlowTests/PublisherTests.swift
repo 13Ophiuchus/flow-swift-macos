@@ -38,7 +38,7 @@ struct PublisherTests {
     @Test("Flow account publisher emits account updates")
     func accountPublisherEmits() async {
         let address = Flow.Address(hex: "0x01")
-        let center = Flow.PublisherCenter.shared
+        let center = Flow.PublisherCenter()
 
         let stream = center.accountPublisher(address: address)
         center.publishAccountUpdate(address: address)
@@ -49,7 +49,7 @@ struct PublisherTests {
 
     @Test("Flow connection publisher emits connection status updates")
     func connectionPublisherEmits() async {
-        let center = Flow.PublisherCenter.shared
+        let center = Flow.PublisherCenter()
 
         let stream = center.connectionPublisher()
         center.publishConnectionStatus(isConnected: true)
@@ -60,7 +60,7 @@ struct PublisherTests {
 
     @Test("Flow wallet response publisher emits responses")
     func walletResponsePublisherEmits() async {
-        let center = Flow.PublisherCenter.shared
+        let center = Flow.PublisherCenter()
         let stream = center.walletResponsePublisher()
 
         let sample = Flow.WalletResponse(
@@ -78,7 +78,7 @@ struct PublisherTests {
 
     @Test("Flow error publisher emits errors")
     func errorPublisherEmits() async {
-        let center = Flow.PublisherCenter.shared
+        let center = Flow.PublisherCenter()
         let stream = center.errorPublisher()
 
         let nsError = NSError(domain: "io.outblock.flow.tests", code: 42, userInfo: nil)
@@ -91,7 +91,7 @@ struct PublisherTests {
 
     @Test("Flow connection publisher emits multiple values")
     func connectionPublisherMultipleValues() async {
-        let center = Flow.PublisherCenter.shared
+        let center = Flow.PublisherCenter()
         let stream = center.connectionPublisher()
 
         center.publishConnectionStatus(isConnected: false)
