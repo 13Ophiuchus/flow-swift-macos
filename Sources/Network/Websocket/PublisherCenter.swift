@@ -33,7 +33,8 @@ public extension Flow {
         private var walletSubs: [UUID: AsyncStream<Flow.WalletResponse>.Continuation] = [:]
         private var errorSubs: [UUID: AsyncStream<any Error>.Continuation] = [:]
 
-        private init() {}
+        /// Internal so tests can create isolated instances instead of sharing `shared`.
+        init() {}
 
         // MARK: - Subscriptions
 
