@@ -50,6 +50,7 @@ final class MockFlowAccessAPI: FlowAccessProtocol, @unchecked Sendable {
     private(set) var callCount_executeScriptAtLatestBlock = 0
     private(set) var callCount_getAccountAtLatestBlock = 0
     private(set) var callCount_getLatestBlock = 0
+    private(set) var lastSentTransaction: Flow.Transaction?
 
     // MARK: - Reset
 
@@ -75,6 +76,7 @@ final class MockFlowAccessAPI: FlowAccessProtocol, @unchecked Sendable {
         callCount_executeScriptAtLatestBlock = 0
         callCount_getAccountAtLatestBlock = 0
         callCount_getLatestBlock = 0
+        lastSentTransaction = nil
     }
 
     // MARK: - Helpers
@@ -138,8 +140,9 @@ final class MockFlowAccessAPI: FlowAccessProtocol, @unchecked Sendable {
         return try require(stub_collection, name: "collection")
     }
 
-    func sendTransaction(transaction _: Flow.Transaction) async throws -> Flow.ID {
+    func sendTransaction(transaction: Flow.Transaction) async throws -> Flow.ID {
         callCount_sendTransaction += 1
+        lastSentTransaction = transaction
         try maybeThrow()
         return try require(stub_sendTransactionID, name: "sendTransactionID")
     }
