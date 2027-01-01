@@ -299,20 +299,38 @@ public extension Flow.Transaction {
             }
         }
 
+        /// Decodes a status from its string name, such as `"Sealed"`.
+        ///
+        /// Unrecognized names decode as `.unknown`.
+        ///
+        /// - Parameter decoder: The decoder to read from.
+        /// - Throws: An error if the value is not a string.
         public init(from decoder: Decoder) throws {
             let container = try decoder.singleValueContainer()
             let value = try container.decode(String.self)
             self.init(value)
         }
 
+        /// Creates a status from its string name, or `.unknown` if the name is not recognized.
+        ///
+        /// - Parameter rawString: The status name, such as `"Sealed"`.
         public init(_ rawString: String) {
             self = Status.allCases.first { $0.stringValue == rawString } ?? .unknown
         }
 
+        /// Creates a status from its numeric value, or `.unknown` if the value is not recognized.
+        ///
+        /// - Parameter rawValue: The numeric status value.
         public init(_ rawValue: Int) {
             self = Status.allCases.first { $0.rawValue == rawValue } ?? .unknown
         }
 
+        /// Orders statuses by their numeric value.
+        ///
+        /// - Parameters:
+        ///   - lhs: The first status.
+        ///   - rhs: The second status.
+        /// - Returns: `true` if `lhs` has a lower numeric value than `rhs`.
         public static func < (lhs: Flow.Transaction.Status, rhs: Flow.Transaction.Status) -> Bool {
             lhs.rawValue < rhs.rawValue
         }
@@ -346,11 +364,18 @@ public extension Flow.Transaction {
         }
     }
 
+    /// A signature and the indexes that identify its signer and key within an envelope.
     struct EnvelopeSignature: Comparable, Equatable, Sendable {
         let signerIndex: Int
         let keyIndex: Int
         let signature: Data
 
+        /// Orders signatures by signer index, then by key index.
+        ///
+        /// - Parameters:
+        ///   - lhs: The first signature.
+        ///   - rhs: The second signature.
+        /// - Returns: `true` if `lhs` sorts before `rhs`.
         public static func < (lhs: Flow.Transaction.EnvelopeSignature, rhs: Flow.Transaction.EnvelopeSignature) -> Bool {
             if lhs.signerIndex == rhs.signerIndex {
                 return lhs.keyIndex < rhs.keyIndex
@@ -359,6 +384,7 @@ public extension Flow.Transaction {
         }
     }
 
+    /// A payload envelope together with the signatures over it.
     struct PaymentEnvelope: Sendable {
         var payloadEnvelope: PayloadEnvelope
         var envelopeSignatures: [EnvelopeSignature]
@@ -395,6 +421,15 @@ public extension Flow {
             case computationUsed = "computation_used"
         }
 
+        /// Creates a transaction result.
+        ///
+        /// - Parameters:
+        ///   - status: The status of the transaction.
+        ///   - errorMessage: The error message, or an empty string when there is none.
+        ///   - events: The events emitted by the transaction.
+        ///   - statusCode: The status code of the transaction.
+        ///   - blockId: The ID of the block that included the transaction.
+        ///   - computationUsed: Total computation used, as a string.
         public init(
             status: Transaction.Status,
             errorMessage: String,
@@ -411,6 +446,14 @@ public extension Flow {
             self.computationUsed = computationUsed
         }
 
+        /// Decodes a transaction result.
+        ///
+        /// Only `status` is required. A missing `error_message` decodes as an empty string, missing
+        /// `events` as an empty array, a missing `status_code` as `0`, a missing `block_id` as a
+        /// zero-filled 32-byte ID, and a missing `computation_used` as `"0"`.
+        ///
+        /// - Parameter decoder: The decoder to read from.
+        /// - Throws: An error if `status` is missing or malformed.
         public init(from decoder: Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             status = try container.decode(Flow.Transaction.Status.self, forKey: .status)
@@ -426,6 +469,10 @@ public extension Flow {
             computationUsed = try container.decodeIfPresent(String.self, forKey: .computationUsed) ?? "0"
         }
 
+        /// Encodes the result using the access node's snake_case keys.
+        ///
+        /// - Parameter encoder: The encoder to write to.
+        /// - Throws: An error if any field fails to encode.
         public func encode(to encoder: Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(status, forKey: .status)
@@ -436,6 +483,7 @@ public extension Flow {
             try container.encode(computationUsed, forKey: .computationUsed)
         }
 
+        /// The `FvmErrorCode` whose tag appears in `errorMessage`, or `nil` when there is no error or no code matches.
         public var errorCode: FvmErrorCode? {
             guard !errorMessage.isEmpty else { return nil }
             return FvmErrorCode.allCases.first { errorMessage.contains($0.errorTag) }
@@ -455,12 +503,23 @@ public extension Flow {
         /// If sequenceNumber is -1, fetch the lastest onchain
         public var sequenceNumber: BigInt
 
+        /// Creates a proposal key whose sequence number is `-1`, meaning "fetch the latest on chain".
+        ///
+        /// - Parameters:
+        ///   - address: The account address.
+        ///   - keyIndex: The index of the key in the account. Defaults to `0`.
         public init(address: Flow.Address, keyIndex: Int = 0) {
             self.address = address
             self.keyIndex = keyIndex
             sequenceNumber = -1
         }
 
+        /// Creates a proposal key with an explicit sequence number.
+        ///
+        /// - Parameters:
+        ///   - address: The account address.
+        ///   - keyIndex: The index of the key in the account. Defaults to `0`.
+        ///   - sequenceNumber: The sequence number. Defaults to `-1`, meaning "fetch the latest on chain".
         public init(address: Flow.Address, keyIndex: Int = 0, sequenceNumber: Int64 = -1) {
             self.address = address
             self.keyIndex = keyIndex
@@ -468,6 +527,7 @@ public extension Flow {
         }
     }
 
+    /// A signature made by one key of an account, used for transaction payloads and envelopes.
     struct TransactionSignature: Comparable, Sendable {
         /// The address of the signature
         public let address: Address
@@ -481,6 +541,12 @@ public extension Flow {
         /// Interal index for sort signature
         var signerIndex: Int
 
+        /// Creates a signature. The internal signer index is initialized from `keyIndex`.
+        ///
+        /// - Parameters:
+        ///   - address: The signing account's address.
+        ///   - keyIndex: The index of the key used to sign.
+        ///   - signature: The signature bytes.
         public init(address: Flow.Address, keyIndex: Int, signature: Data) {
             self.address = address
             signerIndex = keyIndex
@@ -488,6 +554,13 @@ public extension Flow {
             self.signature = signature
         }
 
+        /// Creates a signature with an explicit signer index.
+        ///
+        /// - Parameters:
+        ///   - address: The signing account's address.
+        ///   - signerIndex: The signer's position among the transaction's signers.
+        ///   - keyIndex: The index of the key used to sign.
+        ///   - signature: The signature bytes.
         public init(address: Flow.Address, signerIndex: Int, keyIndex: Int, signature: Data) {
             self.address = address
             self.signerIndex = signerIndex
@@ -495,6 +568,12 @@ public extension Flow {
             self.signature = signature
         }
 
+        /// Orders signatures by signer index, then by key index.
+        ///
+        /// - Parameters:
+        ///   - lhs: The first signature.
+        ///   - rhs: The second signature.
+        /// - Returns: `true` if `lhs` sorts before `rhs`.
         public static func < (lhs: Flow.TransactionSignature, rhs: Flow.TransactionSignature) -> Bool {
             if lhs.signerIndex == rhs.signerIndex {
                 return lhs.keyIndex < rhs.keyIndex
@@ -502,6 +581,16 @@ public extension Flow {
             return lhs.signerIndex < rhs.signerIndex
         }
 
+        /// Returns a copy of the signature with the supplied values replacing the current ones.
+        ///
+        /// Any parameter left as `nil` keeps the current value. The receiver is not modified.
+        ///
+        /// - Parameters:
+        ///   - address: A replacement address.
+        ///   - signerIndex: A replacement signer index.
+        ///   - keyIndex: A replacement key index.
+        ///   - signature: Replacement signature bytes.
+        /// - Returns: The updated signature.
         public mutating func buildUpon(
             address: Flow.Address? = nil,
             signerIndex: Int? = nil,
@@ -525,6 +614,10 @@ extension Flow.TransactionProposalKey: Codable {
         case sequenceNumber
     }
 
+    /// Encodes the address, and the key index and sequence number as strings.
+    ///
+    /// - Parameter encoder: The encoder to write to.
+    /// - Throws: An error if any field fails to encode.
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(address, forKey: .address)
@@ -532,6 +625,12 @@ extension Flow.TransactionProposalKey: Codable {
         try container.encode(String(sequenceNumber), forKey: .sequenceNumber)
     }
 
+    /// Decodes a proposal key from string key index and sequence number values.
+    ///
+    /// A key index or sequence number that cannot be parsed decodes as `-1`.
+    ///
+    /// - Parameter decoder: The decoder to read from.
+    /// - Throws: An error if a field is missing or has the wrong type.
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         address = try container.decode(Flow.Address.self, forKey: .address)
