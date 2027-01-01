@@ -30,6 +30,7 @@ public extension Flow {
         /// The value of the argument in `Flow.Cadence.FValue`.
         public let value: Cadence.FValue
 
+        /// Keys used to encode and decode a `Flow.Argument` (`type` and `value`).
         public enum CodingKeys: String, CodingKey {
             case type
             case value
@@ -244,6 +245,8 @@ public extension Flow {
             }
         }
 
+        /// Encodes the argument as a JSON-Cadence object with `type` and `value` keys.
+        /// - Parameter encoder: The encoder to write to.
         public func encode(to encoder: Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(type, forKey: .type)
@@ -253,22 +256,31 @@ public extension Flow {
 }
 
 extension Flow.Argument: CustomStringConvertible {
+    /// A multi-line description in the form `type: value`.
     public var description: String {
         "\n\(type.rawValue): \(value.description)"
     }
 }
 
 public extension Flow.Argument {
+    /// A Cadence storage path, made of a domain and an identifier (for example `/public/flowTokenVault`).
     struct Path: Codable, Equatable {
+        /// The path domain, such as `storage`, `public` or `private`.
         public let domain: String
+        /// The identifier that follows the domain in the path.
         public let identifier: String
 
+        /// Creates a path.
+        /// - Parameters:
+        ///   - domain: The path domain.
+        ///   - identifier: The path identifier.
         public init(domain: String, identifier: String) {
             self.domain = domain
             self.identifier = identifier
         }
     }
 
+    /// A composite Cadence value such as an event, struct, resource, enum or contract, made of an ID and named fields.
     struct Event: Codable, Equatable {
         /// The identification of the event.
         public let id: String
@@ -276,6 +288,10 @@ public extension Flow.Argument {
         /// The list of value in `Flow.Argument.Event.Name` type.
         public let fields: [Name]
 
+        /// Creates a composite value.
+        /// - Parameters:
+        ///   - id: The fully qualified type identifier.
+        ///   - fields: The named field values.
         public init(id: String, fields: [Flow.Argument.Event.Name]) {
             self.id = id
             self.fields = fields
@@ -283,14 +299,24 @@ public extension Flow.Argument {
 
         /// The data structure for the `fields` in `Flow.Argument.Event`.
         public struct Name: Codable, Equatable {
+            /// The field name.
             public let name: String
+            /// The field value.
             public let value: Flow.Argument
 
+            /// Creates a field from a Cadence value, converting it to a `Flow.Argument`.
+            /// - Parameters:
+            ///   - name: The field name.
+            ///   - value: The field value.
             public init(name: String, value: Flow.Cadence.FValue) {
                 self.name = name
                 self.value = value.toArgument()
             }
 
+            /// Creates a field from an existing argument.
+            /// - Parameters:
+            ///   - name: The field name.
+            ///   - value: The field value.
             public init(name: String, value: Flow.Argument) {
                 self.name = name
                 self.value = value
@@ -298,36 +324,63 @@ public extension Flow.Argument {
         }
     }
 
+    /// A Cadence reference value, identified by the owning account address and the borrow type.
     struct Reference: Codable, Equatable {
+        /// The address of the account that owns the referenced value.
         public let address: String
+        /// The type the reference was borrowed as.
         public let type: String
 
+        /// Creates a reference.
+        /// - Parameters:
+        ///   - address: The owning account address.
+        ///   - type: The borrow type.
         public init(address: String, type: String) {
             self.address = address
             self.type = type
         }
     }
 
+    /// A single key-value entry of a Cadence dictionary.
     struct Dictionary: Codable, Equatable {
+        /// The entry key.
         public let key: Flow.Argument
+        /// The entry value.
         public let value: Flow.Argument
 
+        /// Creates an entry from Cadence values, converting each to a `Flow.Argument`.
+        /// - Parameters:
+        ///   - key: The entry key.
+        ///   - value: The entry value.
         public init(key: Flow.Cadence.FValue, value: Flow.Cadence.FValue) {
             self.key = key.toArgument()
             self.value = value.toArgument()
         }
 
+        /// Creates an entry from existing arguments.
+        /// - Parameters:
+        ///   - key: The entry key.
+        ///   - value: The entry value.
         public init(key: Flow.Argument, value: Flow.Argument) {
             self.key = key
             self.value = value
         }
     }
 
+    /// A Cadence capability value, made of a path, an account address and a borrow type.
     struct Capability: Codable, Equatable {
+        /// The path the capability points to.
         public let path: String
+        /// The address of the account that issued the capability.
         public let address: String
+        /// The type the capability can be borrowed as.
         public let borrowType: String
 
+        /// Creates a capability.
+        /// - Parameters:
+        ///   - path: The target path.
+        ///   - address: The issuing account address.
+        ///   - borrowType: The borrow type.
         public init(path: String, address: String, borrowType: String) {
             self.path = path
             self.address = address
@@ -335,9 +388,13 @@ public extension Flow.Argument {
         }
     }
 
+    /// A static Cadence type, used by `Type` values.
     struct StaticType: Codable, Equatable, @unchecked Sendable {
+        /// The kind of the static type.
         public let staticType: Flow.Cadence.Kind
 
+        /// Creates a static type value.
+        /// - Parameter staticType: The kind of the type.
         public init(staticType: Flow.Cadence.Kind) {
             self.staticType = staticType
         }
