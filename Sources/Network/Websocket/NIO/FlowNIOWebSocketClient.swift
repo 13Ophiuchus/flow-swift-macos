@@ -139,7 +139,9 @@ public final class FlowNIOWebSocketClient: @unchecked Sendable {
         )
 
         let data = try JSONEncoder().encode(request)
+        #if DEBUG
         print("[FlowWS SEND] " + String(decoding: data, as: UTF8.self))
+        #endif
         var buffer = channel.allocator.buffer(capacity: data.count)
         buffer.writeBytes(data)
 

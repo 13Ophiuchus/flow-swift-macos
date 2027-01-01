@@ -43,7 +43,7 @@ final class FlowWebSocketFrameHandler: ChannelInboundHandler, @unchecked Sendabl
             #endif
             let envelope = try JSONDecoder().decode(Flow.WebSocketEnvelope.self, from: Data(bytes))
             #if DEBUG
-                print("[FlowWS DECODED] id=\(envelope.id ?? "nil") topic=\(String(describing: envelope.topic)) hasPayload=\(envelope.payload != nil)")
+                print("[FlowWS DECODED] id=\(envelope.id ?? "nil") topic=\(String(describing: envelope.topic)) hasPayload=\(envelope.payload != nil || envelope.eventsPayload != nil) eventsDecodeError=\(envelope.eventsDecodeError ?? "none")")
             #endif
 
             // 1. Feed the AsyncStream bus so subscription streams receive it.
