@@ -13,19 +13,29 @@ public extension Flow {
 
     /// High-level websocket topics used by the Flow access node.
     enum WebSocketTopic: String, Codable, Sendable {
+        /// Lightweight digests of new blocks.
         case blockDigests = "block_digests"
+        /// Headers of new blocks.
         case blockHeaders = "block_headers"
+        /// Full blocks.
         case blocks
+        /// Events emitted on chain, selected by a filter.
         case events
+        /// Status updates for accounts.
         case accountStatuses = "account_statuses"
+        /// Status updates for a transaction.
         case transactionStatuses = "transaction_statuses"
+        /// Submits a transaction and streams its status updates.
         case sendAndGetTransactionStatuses = "send_and_get_transaction_statuses"
     }
 
     /// Websocket action verbs.
     enum WebSocketAction: String, Codable, Sendable {
+        /// Opens a subscription.
         case subscribe
+        /// Closes an existing subscription.
         case unsubscribe
+        /// Lists the active subscriptions on the connection.
         case listSubscriptions = "list_subscriptions"
     }
 
@@ -33,9 +43,13 @@ public extension Flow {
 
     /// Generic subscribe request for Flow websocket.
     struct WebSocketSubscribeRequest<Arguments: Encodable & Sendable>: Encodable, Sendable {
+        /// Client-chosen subscription ID, sent on the wire as `subscription_id`.
         public let id: String?
+        /// The action to perform.
         public let action: WebSocketAction
+        /// The topic the action targets, or `nil` when the action does not target a topic.
         public let topic: WebSocketTopic?
+        /// Topic-specific arguments, or `nil` when none are needed.
         public let arguments: Arguments?
 
         enum CodingKeys: String, CodingKey {
@@ -45,6 +59,13 @@ public extension Flow {
             case arguments
         }
 
+        /// Creates a websocket request.
+        ///
+        /// - Parameters:
+        ///   - id: Client-chosen subscription ID.
+        ///   - action: The action to perform.
+        ///   - topic: The topic the action targets, if any.
+        ///   - arguments: Topic-specific arguments, if any.
         public init(
             id: String?,
             action: WebSocketAction,
@@ -60,37 +81,53 @@ public extension Flow {
 
     /// Response to a subscribe/unsubscribe/list request.
     struct WebSocketSubscribeResponse: Decodable, Sendable {
+        /// The ID of the subscription the response refers to.
         public let subscriptionId: String
+        /// The action this response acknowledges.
         public let action: WebSocketAction
+        /// The error reported by the server, or `nil` on success.
         public let error: WebSocketSocketError?
     }
 
     /// Error payload from websocket.
     struct WebSocketSocketError: Codable, Sendable {
+        /// The numeric error code.
         public let code: Int
+        /// A human-readable error message.
         public let message: String
     }
 
     /// Topic response carrying typed payload `T`.
     struct WebSocketTopicResponse<T: Decodable & Sendable>: Decodable, Sendable {
+        /// The ID of the subscription the message belongs to.
         public let subscriptionId: String
+        /// The topic the message belongs to.
         public let topic: WebSocketTopic
+        /// The decoded topic payload, or `nil` when the message carries none.
         public let payload: T?
+        /// The error reported by the server, or `nil` on success.
         public let error: WebSocketSocketError?
     }
 
     // MARK: - Transaction status envelope
 
-    /// Generic Flow websocket envelope specifically for transaction status messages.
+    /// Error body carried by a websocket message.
     struct WebSocketErrorBody: Decodable, Sendable {
+        /// The numeric error code.
         public let code: Int
+        /// A human-readable error message.
         public let message: String
     }
 
+    /// Generic Flow websocket envelope, used for transaction status and `events` messages.
     struct WebSocketEnvelope: Decodable, Sendable {
+        /// The subscription ID the message belongs to (`subscription_id` on the wire).
         public let id: String?
+        /// The topic the message belongs to.
         public let topic: WebSocketTopic?
+        /// The decoded transaction status payload for non-`events` topics, or `nil`.
         public let payload: TransactionStatusBody?
+        /// The error reported by the server, or `nil` on success.
         public let error: WebSocketErrorBody?
         /// Decoded payload of an `events` topic message (nil for other topics).
         public let eventsPayload: WebSocketEventsPayload?
@@ -104,6 +141,15 @@ public extension Flow {
             case error
         }
 
+        /// Creates an envelope.
+        ///
+        /// - Parameters:
+        ///   - id: The subscription ID.
+        ///   - topic: The message topic.
+        ///   - payload: The transaction status payload.
+        ///   - error: The server error, if any.
+        ///   - eventsPayload: The decoded `events` payload. Defaults to `nil`.
+        ///   - eventsDecodeError: A description of an `events` decoding failure. Defaults to `nil`.
         public init(
             id: String?,
             topic: WebSocketTopic?,
@@ -120,6 +166,15 @@ public extension Flow {
             self.eventsDecodeError = eventsDecodeError
         }
 
+        /// Decodes an envelope.
+        ///
+        /// For `events` messages the payload is decoded into `eventsPayload`, and a decoding failure
+        /// is recorded in `eventsDecodeError` instead of being thrown. For other topics the payload
+        /// is decoded as a `TransactionStatusBody`.
+        ///
+        /// - Parameter decoder: The decoder to read from.
+        /// - Throws: An error if `subscription_id`, `topic` or `error` is malformed, or if a
+        ///   non-`events` payload cannot be decoded.
         public init(from decoder: Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             id = try container.decodeIfPresent(String.self, forKey: .id)
@@ -141,6 +196,7 @@ public extension Flow {
             }
         }
 
+        /// Convenience accessor for `payload`.
         public var transactionStatusPayload: TransactionStatusBody? {
             payload
         }
@@ -151,14 +207,20 @@ public extension Flow {
     /// `"transaction_result"`, with snake_case keys — e.g.
     /// `{ "transaction_result": { "status": "Executed", "block_id": "..." }, "message_index": 0 }`.
     struct TransactionStatusBody: Decodable, Sendable {
+        /// The transaction ID (`transaction_id`), if present.
         public let txId: String?
+        /// The transaction's current status.
         public let status: Flow.Transaction.Status
+        /// The error message for a failed transaction, if any.
         public let errorMessage: String?
         // Websocket transaction_result.events is a flat array of individual
         // event objects, unlike the REST API's grouped Event.Result shape —
         // decode directly as [Flow.Event].
+        /// The events emitted by the transaction, as a flat array.
         public let events: [Flow.Event]?
+        /// The ID of the block containing the transaction, or `nil` when empty or not yet known.
         public let blockId: Flow.ID?
+        /// The computation used by the transaction. Accepts a string or an integer on the wire.
         public let computationUsed: Int?
 
         private enum OuterCodingKeys: String, CodingKey {
@@ -174,6 +236,10 @@ public extension Flow {
             case computationUsed = "computation_used"
         }
 
+        /// Decodes the nested `transaction_result` object.
+        ///
+        /// - Parameter decoder: The decoder to read from.
+        /// - Throws: An error if `transaction_result` or `status` is missing or malformed.
         public init(from decoder: Decoder) throws {
             let outer = try decoder.container(keyedBy: OuterCodingKeys.self)
             let inner = try outer.nestedContainer(keyedBy: InnerCodingKeys.self, forKey: .transactionResult)
@@ -196,6 +262,14 @@ public extension Flow {
             }
         }
 
+        /// Converts the payload into a `Flow.TransactionResult`.
+        ///
+        /// - Note: Missing values default instead of failing, so early statuses such as pending can be
+        ///   reported. `errorMessage` defaults to an empty string, `blockId` to a 32-byte zero ID, and
+        ///   computation used to `"0"`.
+        ///
+        /// - Returns: The equivalent transaction result.
+        /// - Throws: This method is declared `throws`, but the current implementation does not throw.
         public func asTransactionResult() throws -> Flow.TransactionResult {
             let evs: [Flow.Event] = events ?? []
 
