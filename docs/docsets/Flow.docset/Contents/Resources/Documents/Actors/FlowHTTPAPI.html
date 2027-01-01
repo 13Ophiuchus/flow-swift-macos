@@ -17,7 +17,7 @@
     <a title="FlowHTTPAPI Actor Reference"></a>
     <header>
       <div class="content-wrapper">
-        <p><a href="../index.html">Flow Docs</a> (41% documented)</p>
+        <p><a href="../index.html">Flow Docs</a> (49% documented)</p>
         <div class="header-right">
           <form role="search" action="../search.json">
             <input type="text" placeholder="Search documentation" data-typeahead>
@@ -635,7 +635,7 @@ Concurrency-safe via actor isolation.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>The shared HTTP client, configured for mainnet.</p>
 
                       </div>
                       <div class="declaration">
@@ -662,7 +662,7 @@ Concurrency-safe via actor isolation.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>The chain this client talks to. It selects the HTTP node and the address set used to resolve script imports.</p>
 
                       </div>
                       <div class="declaration">
@@ -689,7 +689,7 @@ Concurrency-safe via actor isolation.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Creates an HTTP client for a chain.</p>
 
                       </div>
                       <div class="declaration">
@@ -699,6 +699,25 @@ Concurrency-safe via actor isolation.</p>
                           <pre class="highlight swift"><code><span class="kd">public</span> <span class="nf">init</span><span class="p">(</span><span class="nv">chainID</span><span class="p">:</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">ChainID</span> <span class="o">=</span> <span class="o">.</span><span class="n">mainnet</span><span class="p">)</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>chainID</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The chain to connect to. Defaults to <code>.mainnet</code>.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
                     </section>
                   </div>
@@ -767,9 +786,9 @@ Concurrency-safe via actor isolation.</p>
                 <li class="item">
                   <div>
                     <code>
-                    <a name="/s:4Flow0A14AccessProtocolP4pingSbyYaKF"></a>
+                    <a name="/s:4Flow0A7HTTPAPIC4pingSbyYaKF"></a>
                     <a name="//apple_ref/swift/Method/ping()" class="dashAnchor"></a>
-                    <a class="token" href="#/s:4Flow0A14AccessProtocolP4pingSbyYaKF">ping()</a>
+                    <a class="token" href="#/s:4Flow0A7HTTPAPIC4pingSbyYaKF">ping()</a>
                     </code>
                       <span class="declaration-note">
                         Asynchronous
@@ -780,7 +799,13 @@ Concurrency-safe via actor isolation.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        
+                        <p>Checks that the node is reachable by fetching the latest block header.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    Errors from the request, such as a non-2xx response, a 400 error message from the node, or a decoding failure.
+
+</div>
+
                       </div>
                       <div class="declaration">
                         <h4>Declaration</h4>
@@ -789,6 +814,10 @@ Concurrency-safe via actor isolation.</p>
                           <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">ping</span><span class="p">()</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt">Bool</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p><code>true</code> if a header with a height above zero is returned; <code>false</code> if the response is empty or the height is zero.</p>
                       </div>
                     </section>
                   </div>
@@ -809,7 +838,12 @@ Concurrency-safe via actor isolation.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Fetches the chain ID reported by the node.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    Errors from the request, such as a non-2xx response, a 400 error message from the node, or a decoding failure.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -820,15 +854,19 @@ Concurrency-safe via actor isolation.</p>
 
                         </div>
                       </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>The node&rsquo;s chain ID.</p>
+                      </div>
                     </section>
                   </div>
                 </li>
                 <li class="item">
                   <div>
                     <code>
-                    <a name="/s:4Flow0A14AccessProtocolP20getLatestBlockHeader11blockStatusA2AC0fG0VAF0fI0O_tYaKF"></a>
+                    <a name="/s:4Flow0A7HTTPAPIC20getLatestBlockHeader11blockStatusA2AC0eF0VAF0eH0O_tYaKF"></a>
                     <a name="//apple_ref/swift/Method/getLatestBlockHeader(blockStatus:)" class="dashAnchor"></a>
-                    <a class="token" href="#/s:4Flow0A14AccessProtocolP20getLatestBlockHeader11blockStatusA2AC0fG0VAF0fI0O_tYaKF">getLatestBlockHeader(blockStatus:<wbr>)</a>
+                    <a class="token" href="#/s:4Flow0A7HTTPAPIC20getLatestBlockHeader11blockStatusA2AC0eF0VAF0eH0O_tYaKF">getLatestBlockHeader(blockStatus:<wbr>)</a>
                     </code>
                       <span class="declaration-note">
                         Asynchronous
@@ -839,7 +877,13 @@ Concurrency-safe via actor isolation.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        
+                        <p>Fetches the header of the latest block.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    <code><a href="../Classes/Flow/FError.html#/s:4FlowAAC6FErrorO15invaildResponseyA2DmF">Flow.FError.invaildResponse</a></code> if the node returns no result, or request errors.
+
+</div>
+
                       </div>
                       <div class="declaration">
                         <h4>Declaration</h4>
@@ -851,15 +895,34 @@ Concurrency-safe via actor isolation.</p>
 
                         </div>
                       </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>blockStatus</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>Whether to use the latest finalized or sealed block.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
                     </section>
                   </div>
                 </li>
                 <li class="item">
                   <div>
                     <code>
-                    <a name="/s:4Flow0A14AccessProtocolP18getBlockHeaderById2idA2AC0eF0VAF2IDV_tYaKF"></a>
+                    <a name="/s:4Flow0A7HTTPAPIC18getBlockHeaderById2idA2AC0dE0VAF2IDV_tYaKF"></a>
                     <a name="//apple_ref/swift/Method/getBlockHeaderById(id:)" class="dashAnchor"></a>
-                    <a class="token" href="#/s:4Flow0A14AccessProtocolP18getBlockHeaderById2idA2AC0eF0VAF2IDV_tYaKF">getBlockHeaderById(id:<wbr>)</a>
+                    <a class="token" href="#/s:4Flow0A7HTTPAPIC18getBlockHeaderById2idA2AC0dE0VAF2IDV_tYaKF">getBlockHeaderById(id:<wbr>)</a>
                     </code>
                       <span class="declaration-note">
                         Asynchronous
@@ -870,7 +933,13 @@ Concurrency-safe via actor isolation.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        
+                        <p>Fetches a block header by block ID.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    <code><a href="../Classes/Flow/FError.html#/s:4FlowAAC6FErrorO15invaildResponseyA2DmF">Flow.FError.invaildResponse</a></code> if the node returns no result, or request errors.
+
+</div>
+
                       </div>
                       <div class="declaration">
                         <h4>Declaration</h4>
@@ -879,6 +948,25 @@ Concurrency-safe via actor isolation.</p>
                           <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">getBlockHeaderById</span><span class="p">(</span><span class="nv">id</span><span class="p">:</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">ID</span><span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">BlockHeader</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>id</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The block ID.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
                     </section>
                   </div>
@@ -899,7 +987,12 @@ Concurrency-safe via actor isolation.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Fetches a block header by block height.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    <code><a href="../Classes/Flow/FError.html#/s:4FlowAAC6FErrorO15invaildResponseyA2DmF">Flow.FError.invaildResponse</a></code> if the node returns no result, or request errors.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -909,6 +1002,25 @@ Concurrency-safe via actor isolation.</p>
                           <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">getBlockHeaderByHeight</span><span class="p">(</span><span class="nv">height</span><span class="p">:</span> <span class="kt">UInt64</span><span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">BlockHeader</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>height</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The block height.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
                     </section>
                   </div>
@@ -929,7 +1041,12 @@ Concurrency-safe via actor isolation.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Fetches the latest block.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    <code><a href="../Classes/Flow/FError.html#/s:4FlowAAC6FErrorO15invaildResponseyA2DmF">Flow.FError.invaildResponse</a></code> if the node returns no result, or request errors.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -941,6 +1058,25 @@ Concurrency-safe via actor isolation.</p>
 <span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">Block</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>blockStatus</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>Whether to use the latest finalized or sealed block.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
                     </section>
                   </div>
@@ -961,7 +1097,12 @@ Concurrency-safe via actor isolation.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Fetches a block by ID.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    <code><a href="../Classes/Flow/FError.html#/s:4FlowAAC6FErrorO15invaildResponseyA2DmF">Flow.FError.invaildResponse</a></code> if the node returns no result, or request errors.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -971,6 +1112,25 @@ Concurrency-safe via actor isolation.</p>
                           <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">getBlockById</span><span class="p">(</span><span class="nv">id</span><span class="p">:</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">ID</span><span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">Block</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>id</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The block ID.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
                     </section>
                   </div>
@@ -991,7 +1151,12 @@ Concurrency-safe via actor isolation.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Fetches a block by height.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    <code><a href="../Classes/Flow/FError.html#/s:4FlowAAC6FErrorO15invaildResponseyA2DmF">Flow.FError.invaildResponse</a></code> if the node returns no result, or request errors.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -1001,6 +1166,25 @@ Concurrency-safe via actor isolation.</p>
                           <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">getBlockByHeight</span><span class="p">(</span><span class="nv">height</span><span class="p">:</span> <span class="kt">UInt64</span><span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">Block</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>height</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The block height.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
                     </section>
                   </div>
@@ -1021,7 +1205,12 @@ Concurrency-safe via actor isolation.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Fetches a collection by ID.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    Errors from the request, such as a non-2xx response, a 400 error message from the node, or a decoding failure.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -1031,6 +1220,25 @@ Concurrency-safe via actor isolation.</p>
                           <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">getCollectionById</span><span class="p">(</span><span class="nv">id</span><span class="p">:</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">ID</span><span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">Collection</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>id</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The collection ID.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
                     </section>
                   </div>
@@ -1051,7 +1259,12 @@ Concurrency-safe via actor isolation.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Submits a signed transaction to the network.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    Errors from the request, such as a non-2xx response, a 400 error message from the node, or a decoding failure.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -1063,6 +1276,29 @@ Concurrency-safe via actor isolation.</p>
 <span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">ID</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>transaction</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The signed transaction.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>The transaction ID. This confirms submission only, not execution.</p>
                       </div>
                     </section>
                   </div>
@@ -1083,7 +1319,12 @@ Concurrency-safe via actor isolation.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Fetches a transaction by ID.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    Errors from the request, such as a non-2xx response, a 400 error message from the node, or a decoding failure.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -1093,6 +1334,25 @@ Concurrency-safe via actor isolation.</p>
                           <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">getTransactionById</span><span class="p">(</span><span class="nv">id</span><span class="p">:</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">ID</span><span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">Transaction</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>id</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The transaction ID.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
                     </section>
                   </div>
@@ -1113,7 +1373,12 @@ Concurrency-safe via actor isolation.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Fetches the result of a transaction, including its status and events.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    Errors from the request, such as a non-2xx response, a 400 error message from the node, or a decoding failure.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -1125,6 +1390,25 @@ Concurrency-safe via actor isolation.</p>
 <span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">TransactionResult</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>id</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The transaction ID.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
                     </section>
                   </div>
@@ -1145,7 +1429,12 @@ Concurrency-safe via actor isolation.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Fetches an account at the latest block.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    Errors from the request, such as a non-2xx response, a 400 error message from the node, or a decoding failure.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -1158,6 +1447,37 @@ Concurrency-safe via actor isolation.</p>
 <span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">Account</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>address</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The account address.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>blockStatus</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>Whether to use the latest finalized or sealed block.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
                     </section>
                   </div>
@@ -1178,7 +1498,12 @@ Concurrency-safe via actor isolation.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Fetches an account as of a given block height.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    Errors from the request, such as a non-2xx response, a 400 error message from the node, or a decoding failure.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -1191,6 +1516,37 @@ Concurrency-safe via actor isolation.</p>
 <span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">Account</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>address</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The account address.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>height</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The block height.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
                     </section>
                   </div>
@@ -1211,7 +1567,14 @@ Concurrency-safe via actor isolation.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Runs a read-only Cadence script against the latest block.</p>
+
+<p>Import placeholders in the script are resolved for this client&rsquo;s <code><a href="../Actors/FlowHTTPAPI.html#/s:4Flow0A7HTTPAPIC7chainIDA2AC05ChainD0Ovp">chainID</a></code> before it is sent.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    Errors from the request, such as a non-2xx response, a 400 error message from the node, or a decoding failure.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -1225,6 +1588,53 @@ Concurrency-safe via actor isolation.</p>
 <span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">ScriptResponse</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>script</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The Cadence script.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>arguments</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The script arguments.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>blockStatus</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>Whether to use the latest finalized or sealed block.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>The script response.</p>
                       </div>
                     </section>
                   </div>
@@ -1245,7 +1655,14 @@ Concurrency-safe via actor isolation.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Runs a read-only Cadence script against the block with the given ID.</p>
+
+<p>Import placeholders in the script are resolved for this client&rsquo;s <code><a href="../Actors/FlowHTTPAPI.html#/s:4Flow0A7HTTPAPIC7chainIDA2AC05ChainD0Ovp">chainID</a></code> before it is sent.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    Errors from the request, such as a non-2xx response, a 400 error message from the node, or a decoding failure.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -1259,6 +1676,53 @@ Concurrency-safe via actor isolation.</p>
 <span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">ScriptResponse</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>script</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The Cadence script.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>blockId</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The block ID.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>arguments</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The script arguments.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>The script response.</p>
                       </div>
                     </section>
                   </div>
@@ -1279,7 +1743,14 @@ Concurrency-safe via actor isolation.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Runs a read-only Cadence script against the block at the given height.</p>
+
+<p>Import placeholders in the script are resolved for this client&rsquo;s <code><a href="../Actors/FlowHTTPAPI.html#/s:4Flow0A7HTTPAPIC7chainIDA2AC05ChainD0Ovp">chainID</a></code> before it is sent.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    Errors from the request, such as a non-2xx response, a 400 error message from the node, or a decoding failure.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -1293,6 +1764,53 @@ Concurrency-safe via actor isolation.</p>
 <span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">ScriptResponse</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>script</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The Cadence script.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>height</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The block height.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>arguments</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The script arguments.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>The script response.</p>
                       </div>
                     </section>
                   </div>
@@ -1313,7 +1831,12 @@ Concurrency-safe via actor isolation.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Fetches events of one type over a range of block heights.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    Errors from the request, such as a non-2xx response, a 400 error message from the node, or a decoding failure.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -1326,6 +1849,41 @@ Concurrency-safe via actor isolation.</p>
 <span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="p">[</span><span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">Event</span><span class="o">.</span><span class="kt">Result</span><span class="p">]</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>type</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The fully qualified event type.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>range</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The inclusive range of block heights.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>The events grouped per block.</p>
                       </div>
                     </section>
                   </div>
@@ -1346,7 +1904,12 @@ Concurrency-safe via actor isolation.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Fetches events of one type from specific blocks.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    Errors from the request, such as a non-2xx response, a 400 error message from the node, or a decoding failure.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -1359,6 +1922,41 @@ Concurrency-safe via actor isolation.</p>
 <span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="p">[</span><span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">Event</span><span class="o">.</span><span class="kt">Result</span><span class="p">]</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>type</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The fully qualified event type.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>ids</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The IDs of the blocks to search.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>The events grouped per block.</p>
                       </div>
                     </section>
                   </div>
