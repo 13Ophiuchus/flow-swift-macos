@@ -17,7 +17,7 @@
     <a title="Transport Enumeration Reference"></a>
     <header>
       <div class="content-wrapper">
-        <p><a href="../../index.html">Flow Docs</a> (33% documented)</p>
+        <p><a href="../../index.html">Flow Docs</a> (41% documented)</p>
         <div class="header-right">
           <form role="search" action="../../search.json">
             <input type="text" placeholder="Search documentation" data-typeahead>
@@ -636,7 +636,7 @@
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>An HTTP(S) access node reachable at the given URL.</p>
 
                       </div>
                       <div class="declaration">
@@ -663,7 +663,7 @@
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>A gRPC access node described by an <code><a href="../../Classes/Flow/Transport/Endpoint.html">Endpoint</a></code>.</p>
 
                       </div>
                       <div class="declaration">
@@ -690,7 +690,7 @@
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>A WebSocket streaming endpoint at the given URL.</p>
 
                       </div>
                       <div class="declaration">
@@ -717,7 +717,7 @@
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>The URL for <code>.HTTP</code> and <code>.websocket</code> transports, or <code>nil</code> for <code>.gRPC</code>.</p>
 
                       </div>
                       <div class="declaration">
@@ -744,7 +744,7 @@
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>The endpoint for a <code>.gRPC</code> transport, or <code>nil</code> for any other case.</p>
 
                       </div>
                       <div class="declaration">
@@ -761,9 +761,9 @@
                 <li class="item">
                   <div>
                     <code>
-                    <a name="/s:SQ2eeoiySbx_xtFZ"></a>
+                    <a name="/s:4FlowAAC9TransportO2eeoiySbAD_ADtFZ"></a>
                     <a name="//apple_ref/swift/Method/==(_:_:)" class="dashAnchor"></a>
-                    <a class="token" href="#/s:SQ2eeoiySbx_xtFZ">==(_:<wbr>_:<wbr>)</a>
+                    <a class="token" href="#/s:4FlowAAC9TransportO2eeoiySbAD_ADtFZ">==(_:<wbr>_:<wbr>)</a>
                     </code>
                   </div>
                   <div class="height-container">
@@ -771,7 +771,8 @@
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        
+                        <p>Compares two transports.</p>
+
                       </div>
                       <div class="declaration">
                         <h4>Declaration</h4>
@@ -780,6 +781,42 @@
                           <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">static</span> <span class="kd">func</span> <span class="o">==</span> <span class="p">(</span><span class="nv">lhs</span><span class="p">:</span> <span class="kt"><a href="../../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">Transport</span><span class="p">,</span> <span class="nv">rhs</span><span class="p">:</span> <span class="kt"><a href="../../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">Transport</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">Bool</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>lhs</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The first transport.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>rhs</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The second transport.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p><code>true</code> when both are <code>.HTTP</code> with equal URLs, or both are <code>.gRPC</code> with equal
+endpoints. Any other combination, including two <code>.websocket</code> values, returns <code>false</code>.</p>
                       </div>
                     </section>
                   </div>

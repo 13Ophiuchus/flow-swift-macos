@@ -17,7 +17,7 @@
     <a title="EnvelopeSignature Structure Reference"></a>
     <header>
       <div class="content-wrapper">
-        <p><a href="../../../index.html">Flow Docs</a> (33% documented)</p>
+        <p><a href="../../../index.html">Flow Docs</a> (41% documented)</p>
         <div class="header-right">
           <form role="search" action="../../../search.json">
             <input type="text" placeholder="Search documentation" data-typeahead>
@@ -619,7 +619,7 @@
 
                 </div>
               </div>
-            <p>Undocumented</p>
+            <p>A signature and the indexes that identify its signer and key within an envelope.</p>
 
           </section>
           <section class="section task-group-section">
@@ -628,9 +628,9 @@
                 <li class="item">
                   <div>
                     <code>
-                    <a name="/s:SL1loiySbx_xtFZ"></a>
+                    <a name="/s:4FlowAAC11TransactionV17EnvelopeSignatureV1loiySbAF_AFtFZ"></a>
                     <a name="//apple_ref/swift/Method/&lt;(_:_:)" class="dashAnchor"></a>
-                    <a class="token" href="#/s:SL1loiySbx_xtFZ"><(_:<wbr>_:<wbr>)</a>
+                    <a class="token" href="#/s:4FlowAAC11TransactionV17EnvelopeSignatureV1loiySbAF_AFtFZ"><(_:<wbr>_:<wbr>)</a>
                     </code>
                   </div>
                   <div class="height-container">
@@ -638,7 +638,8 @@
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        
+                        <p>Orders signatures by signer index, then by key index.</p>
+
                       </div>
                       <div class="declaration">
                         <h4>Declaration</h4>
@@ -647,6 +648,41 @@
                           <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">static</span> <span class="kd">func</span> <span class="o">&lt;</span> <span class="p">(</span><span class="nv">lhs</span><span class="p">:</span> <span class="kt"><a href="../../../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt"><a href="../../../Classes/Flow/Transaction.html">Transaction</a></span><span class="o">.</span><span class="kt">EnvelopeSignature</span><span class="p">,</span> <span class="nv">rhs</span><span class="p">:</span> <span class="kt"><a href="../../../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt"><a href="../../../Classes/Flow/Transaction.html">Transaction</a></span><span class="o">.</span><span class="kt">EnvelopeSignature</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">Bool</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>lhs</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The first signature.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>rhs</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The second signature.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p><code>true</code> if <code>lhs</code> sorts before <code>rhs</code>.</p>
                       </div>
                     </section>
                   </div>
