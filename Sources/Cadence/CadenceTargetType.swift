@@ -47,11 +47,25 @@ public extension Flow {
         return try response.decode()
     }
 
-    /// Build, sign, and send a transaction from a `CadenceTargetType`.
+    /// Builds, signs, and sends a transaction from a `CadenceTargetType`.
     ///
-    /// - Parameter access: The `FlowAccessActor` to use for the RPC call.
-    ///   Defaults to the global `FlowActors.access` singleton for production
-    ///   callers. Pass a suite-local actor in tests to avoid global state mutation.
+    /// The target's Base64-encoded Cadence script and arguments are placed in a new
+    /// transaction. The first signer supplies the proposal key, the payer, and the only
+    /// authorizer, and the gas limit is fixed at 9999. The transaction is then signed with
+    /// `signers` and submitted.
+    ///
+    /// - Note: `chainID` defaults to `.mainnet`. Pass it explicitly on any other network.
+    ///
+    /// - Parameters:
+    ///   - target: The target that provides the Cadence script and its arguments.
+    ///   - signers: The signers for the transaction. Must not be empty.
+    ///   - chainID: The chain the transaction is built for. Defaults to `.mainnet`.
+    ///   - access: The `FlowAccessActor` to use for the RPC call. Defaults to the global
+    ///     `FlowActors.access` singleton for production callers. Pass a suite-local actor
+    ///     in tests to avoid global state mutation.
+    /// - Returns: The ID of the submitted transaction.
+    /// - Throws: An error if the script is not valid Base64, if `signers` is empty, or if
+    ///   building, signing, or sending the transaction fails.
     func sendTransaction<T: CadenceTargetType>(
         _ target: T,
         signers: [FlowSigner],
