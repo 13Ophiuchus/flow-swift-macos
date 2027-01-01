@@ -110,7 +110,7 @@ struct FlowStreamLiveTests {
         task.resume()
         defer { task.cancel(with: .normalClosure, reason: nil) }
 
-        try await send(task, #"{"subscription_id":"it-1","action":"subscribe","topic":"block_digests"}"#)
+        try await send(task, #"{"subscription_id":"it-1","action":"subscribe","topic":"block_digests","arguments":{"block_status":"finalized"}}"#)
 
         var sawAck = false
         var dataFrames = 0

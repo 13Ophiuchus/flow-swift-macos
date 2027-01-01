@@ -16,7 +16,7 @@ func recv() async throws -> String {
     }
 }
 
-try await send(["subscription_id": "probe-1", "action": "subscribe", "topic": "block_digests"])
+try await send(["subscription_id": "probe-1", "action": "subscribe", "topic": "block_digests", "arguments": ["block_status": "finalized"]])
 var dataFrames = 0
 while dataFrames < 3 {
     let m = try await recv()
