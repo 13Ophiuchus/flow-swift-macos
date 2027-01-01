@@ -85,6 +85,20 @@ public actor FlowWebSocketCenter {
     /// Subscribes to the `events` topic. Each element is one block's matching
     /// events, or a heartbeat (`isHeartbeat`) with no events. Cancelling the
     /// consuming task unsubscribes. Omit both start parameters to stream live.
+    ///
+    /// - Note: A connection supports at most 20 active subscriptions; see
+    ///   `activeSubscriptionCount`.
+    ///
+    /// - Parameters:
+    ///   - filter: Selects the events to deliver. An event matching any entry is delivered.
+    ///   - startBlockHeight: Block height to start from. Mutually exclusive with `startBlockID`.
+    ///   - startBlockID: Block ID to start from. Mutually exclusive with `startBlockHeight`.
+    ///   - heartbeatInterval: Heartbeat interval in blocks. Must be at least 1. Defaults to 10.
+    /// - Returns: A stream with one `Flow.EventStreamBlock` per message. The stream finishes
+    ///   with an error if the server rejects the subscription or an events payload cannot be
+    ///   decoded.
+    /// - Throws: `Flow.FError` if both start parameters are given, if `heartbeatInterval` is
+    ///   below 1, or if connecting or sending the subscribe message fails.
     public func subscribeToEvents(
         filter: FlowEventFilter,
         startBlockHeight: UInt64? = nil,
