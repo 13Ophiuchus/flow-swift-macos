@@ -11,12 +11,19 @@ import Foundation
 public extension Flow {
     // MARK: - WebSocket transaction response / bridge
 
+    /// A transaction status update as decoded from the WebSocket JSON, before conversion to `Flow.TransactionResult`.
     struct WSTransactionResponse: Decodable, Sendable {
+        /// The transaction status.
         public let status: Flow.Transaction.Status
+        /// The numeric status code of the execution (`status_code` in JSON).
         public let statusCode: Int
+        /// The execution error message, or `nil` when there was none (`error_message` in JSON).
         public let errorMessage: String?
+        /// The ID of the block that contains the transaction, as a hex string, or `nil` if not yet known (`block_id` in JSON).
         public let blockId: String?
+        /// The computation used by the transaction, as a string, or `nil` if not reported (`computation_used` in JSON).
         public let computationUsed: String?
+        /// The events emitted by the transaction.
         public let events: [Flow.Event]
 
         private enum CodingKeys: String, CodingKey {
@@ -72,12 +79,15 @@ public extension Flow {
 
     /// Transaction status request arguments (`transaction_statuses` topic).
     struct WebSocketTransactionStatusRequest: Encodable, Sendable {
+        /// The ID of the transaction to follow, as a hex string (`tx_id` in JSON).
         public let txId: String
 
         private enum CodingKeys: String, CodingKey {
             case txId = "tx_id"
         }
 
+        /// Creates a request.
+        /// - Parameter txId: The transaction ID as a hex string.
         public init(txId: String) {
             self.txId = txId
         }
@@ -85,8 +95,11 @@ public extension Flow {
 
     /// Block digests arguments (for `blocks` / `block_digests` topics).
     struct WebSocketBlockDigestArguments: Encodable, Sendable {
+        /// Whether to stream finalized or sealed blocks (`block_status` in JSON).
         public let blockStatus: WebSocketBlockStatus
+        /// The block height to start streaming from, or `nil` to start from the latest block (`start_block_height` in JSON).
         public let startBlockHeight: String?
+        /// The ID of the block to start streaming from, or `nil` to start from the latest block (`start_block_id` in JSON).
         public let startBlockId: String?
 
         private enum CodingKeys: String, CodingKey {
@@ -95,6 +108,11 @@ public extension Flow {
             case startBlockId = "start_block_id"
         }
 
+        /// Creates block digest arguments.
+        /// - Parameters:
+        ///   - blockStatus: Whether to stream finalized or sealed blocks.
+        ///   - startBlockHeight: The block height to start from. Defaults to `nil`.
+        ///   - startBlockId: The ID of the block to start from. Defaults to `nil`.
         public init(
             blockStatus: WebSocketBlockStatus,
             startBlockHeight: String? = nil,
@@ -108,8 +126,11 @@ public extension Flow {
 
     /// Account status response for account-specific streaming topics.
     struct WebSocketAccountStatusResponse: Codable, Sendable {
+        /// The ID of the block these events belong to (`block_id` in JSON).
         public let blockId: String
+        /// The height of the block, as a string.
         public let height: String
+        /// The account events in the block, keyed by account (`account_events` in JSON).
         public let accountEvents: [String: [WebSocketAccountStatusEvent]]
 
         private enum CodingKeys: String, CodingKey {
@@ -118,6 +139,11 @@ public extension Flow {
             case accountEvents = "account_events"
         }
 
+        /// Creates an account status response.
+        /// - Parameters:
+        ///   - blockId: The block ID.
+        ///   - height: The block height.
+        ///   - accountEvents: The account events, keyed by account.
         public init(
             blockId: String,
             height: String,
@@ -131,10 +157,15 @@ public extension Flow {
 
     /// Single account status event, matching the WebSocket event shape.
     struct WebSocketAccountStatusEvent: Codable, Sendable {
+        /// The event type identifier.
         public let type: String
+        /// The ID of the transaction that emitted the event (`transaction_id` in JSON).
         public let transactionId: String
+        /// The index of the transaction within its block (`transaction_index` in JSON).
         public let transactionIndex: String
+        /// The index of the event within its transaction (`event_index` in JSON).
         public let eventIndex: String
+        /// The event payload as sent by the node.
         public let payload: String
 
         private enum CodingKeys: String, CodingKey {
@@ -145,6 +176,13 @@ public extension Flow {
             case payload
         }
 
+        /// Creates an account status event.
+        /// - Parameters:
+        ///   - type: The event type identifier.
+        ///   - transactionId: The transaction ID.
+        ///   - transactionIndex: The transaction index within its block.
+        ///   - eventIndex: The event index within its transaction.
+        ///   - payload: The event payload.
         public init(
             type: String,
             transactionId: String,
