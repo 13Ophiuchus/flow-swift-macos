@@ -21,10 +21,22 @@ import Foundation
 /// Filter for the WebSocket `events` topic. Any event matching at least one
 /// entry is delivered. Addresses are stored without `0x`, as the node expects.
 public struct FlowEventFilter: Sendable, Equatable {
+    /// Fully qualified event types to match, such as `A.<address>.<Contract>.<Event>` or `flow.<Event>`.
     public let eventTypes: [String]
+    /// Account addresses to match, stored as 16 lowercase hex characters without the `0x` prefix.
     public let addresses: [String]
+    /// Fully qualified contract identifiers to match, in the form `A.<address>.<Contract>`.
     public let contracts: [String]
 
+    /// Creates a filter after validating and normalizing every value.
+    ///
+    /// Addresses are lowercased and stripped of `0x`, and duplicates are removed.
+    ///
+    /// - Parameters:
+    ///   - eventTypes: Event types to match, such as `A.<address>.<Contract>.<Event>` or `flow.<Event>`.
+    ///   - addresses: Account addresses to match, with or without the `0x` prefix.
+    ///   - contracts: Contract identifiers to match, in the form `A.<address>.<Contract>`.
+    /// - Throws: `Flow.FError` if any value is malformed, or if all three lists are empty.
     public init(
         eventTypes: [String] = [],
         addresses: [String] = [],
