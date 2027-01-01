@@ -23,13 +23,15 @@ import Foundation
 
 public extension Flow {
     /// Endpoint / transport description for Flow access nodes.
-    ///
-
     enum Transport: Equatable, Hashable, Sendable {
+        /// An HTTP(S) access node reachable at the given URL.
         case HTTP(_ url: URL)
+        /// A gRPC access node described by an `Endpoint`.
         case gRPC(_ endpoint: Endpoint)
+        /// A WebSocket streaming endpoint at the given URL.
         case websocket(_ url: URL)
 
+        /// The URL for `.HTTP` and `.websocket` transports, or `nil` for `.gRPC`.
         public var url: URL? {
             switch self {
             case let .HTTP(url):
@@ -41,6 +43,7 @@ public extension Flow {
             }
         }
 
+        /// The endpoint for a `.gRPC` transport, or `nil` for any other case.
         public var gRPCEndpoint: Endpoint? {
             switch self {
             case .HTTP:
@@ -52,6 +55,13 @@ public extension Flow {
             }
         }
 
+        /// Compares two transports.
+        ///
+        /// - Parameters:
+        ///   - lhs: The first transport.
+        ///   - rhs: The second transport.
+        /// - Returns: `true` when both are `.HTTP` with equal URLs, or both are `.gRPC` with equal
+        ///   endpoints. Any other combination, including two `.websocket` values, returns `false`.
         public static func == (lhs: Flow.Transport, rhs: Flow.Transport) -> Bool {
             switch (lhs, rhs) {
             case let (.HTTP(lhsValue), .HTTP(rhsValue)):
@@ -65,9 +75,16 @@ public extension Flow {
 
         /// Endpoint information for a gRPC node.
         public struct Endpoint: Hashable, Equatable, Sendable {
+            /// The host name or address of the node.
             public let node: String
+            /// The port the node listens on, or `nil` when no explicit port is set.
             public let port: Int?
 
+            /// Creates an endpoint.
+            ///
+            /// - Parameters:
+            ///   - node: The host name or address of the node.
+            ///   - port: The port to connect to. Defaults to `nil`.
             public init(node: String, port: Int? = nil) {
                 self.node = node
                 self.port = port
@@ -81,9 +98,16 @@ public extension Flow {
 public extension Flow {
     /// Request for `getAccountAtLatestBlock`.
     struct AccountAtLatestBlockRequest: Encodable {
+        /// The address of the account to fetch.
         public let address: Flow.Address
+        /// The block status (for example `.final`) used to select the latest block.
         public let blockStatus: Flow.BlockStatus
 
+        /// Creates a request for an account at the latest block.
+        ///
+        /// - Parameters:
+        ///   - address: The address of the account to fetch.
+        ///   - blockStatus: The block status used to select the latest block. Defaults to `.final`.
         public init(address: Flow.Address, blockStatus: Flow.BlockStatus = .final) {
             self.address = address
             self.blockStatus = blockStatus
@@ -92,9 +116,16 @@ public extension Flow {
 
     /// Request for `getAccountByBlockHeight`.
     struct AccountByBlockHeightRequest: Encodable {
+        /// The address of the account to fetch.
         public let address: Flow.Address
+        /// The block height at which to read the account.
         public let height: UInt64
 
+        /// Creates a request for an account at a specific block height.
+        ///
+        /// - Parameters:
+        ///   - address: The address of the account to fetch.
+        ///   - height: The block height at which to read the account.
         public init(address: Flow.Address, height: UInt64) {
             self.address = address
             self.height = height
@@ -103,10 +134,19 @@ public extension Flow {
 
     /// Request for `executeScriptAtLatestBlock`.
     struct ExecuteScriptAtLatestBlockRequest: Encodable {
+        /// The Cadence script to execute.
         public let script: Flow.Script
+        /// The arguments passed to the script, in order.
         public let arguments: [Flow.Argument]
+        /// The block status (for example `.final`) used to select the latest block.
         public let blockStatus: Flow.BlockStatus
 
+        /// Creates a request that executes a script at the latest block.
+        ///
+        /// - Parameters:
+        ///   - script: The Cadence script to execute.
+        ///   - arguments: The arguments passed to the script, in order.
+        ///   - blockStatus: The block status used to select the latest block. Defaults to `.final`.
         public init(
             script: Flow.Script,
             arguments: [Flow.Argument],
@@ -120,10 +160,19 @@ public extension Flow {
 
     /// Request for `executeScriptAtBlockId`.
     struct ExecuteScriptAtBlockIdRequest: Encodable {
+        /// The Cadence script to execute.
         public let script: Flow.Script
+        /// The ID of the block the script runs against.
         public let blockId: Flow.ID
+        /// The arguments passed to the script, in order.
         public let arguments: [Flow.Argument]
 
+        /// Creates a request that executes a script at a specific block ID.
+        ///
+        /// - Parameters:
+        ///   - script: The Cadence script to execute.
+        ///   - blockId: The ID of the block the script runs against.
+        ///   - arguments: The arguments passed to the script, in order.
         public init(
             script: Flow.Script,
             blockId: Flow.ID,
@@ -137,10 +186,19 @@ public extension Flow {
 
     /// Request for `executeScriptAtBlockHeight`.
     struct ExecuteScriptAtBlockHeightRequest: Encodable {
+        /// The Cadence script to execute.
         public let script: Flow.Script
+        /// The height of the block the script runs against.
         public let height: UInt64
+        /// The arguments passed to the script, in order.
         public let arguments: [Flow.Argument]
 
+        /// Creates a request that executes a script at a specific block height.
+        ///
+        /// - Parameters:
+        ///   - script: The Cadence script to execute.
+        ///   - height: The height of the block the script runs against.
+        ///   - arguments: The arguments passed to the script, in order.
         public init(
             script: Flow.Script,
             height: UInt64,
@@ -154,9 +212,16 @@ public extension Flow {
 
     /// Request for `getEventsForHeightRange`.
     struct EventsForHeightRangeRequest: Encodable {
+        /// The fully qualified event type to search for, such as `flow.AccountCreated`.
         public let type: String
+        /// The inclusive range of block heights to search.
         public let range: ClosedRange<UInt64>
 
+        /// Creates a request for events within a block height range.
+        ///
+        /// - Parameters:
+        ///   - type: The fully qualified event type to search for.
+        ///   - range: The inclusive range of block heights to search.
         public init(type: String, range: ClosedRange<UInt64>) {
             self.type = type
             self.range = range
@@ -165,9 +230,16 @@ public extension Flow {
 
     /// Request for `getEventsForBlockIds`.
     struct EventsForBlockIdsRequest: Encodable {
+        /// The fully qualified event type to search for, such as `flow.AccountCreated`.
         public let type: String
+        /// The IDs of the blocks to search.
         public let ids: Set<Flow.ID>
 
+        /// Creates a request for events within specific blocks.
+        ///
+        /// - Parameters:
+        ///   - type: The fully qualified event type to search for.
+        ///   - ids: The IDs of the blocks to search.
         public init(type: String, ids: Set<Flow.ID>) {
             self.type = type
             self.ids = ids
@@ -180,24 +252,43 @@ public extension Flow {
 /// RPC methods supported by the transport layer.
 /// This is used internally by concrete access clients.
 public enum FlowRPCMethod: Sendable {
+    /// Checks that the access node is reachable.
     case ping
+    /// Fetches the latest block header.
     case getLatestBlockHeader
+    /// Fetches a block header by block ID.
     case getBlockHeaderById
+    /// Fetches a block header by block height.
     case getBlockHeaderByHeight
+    /// Fetches the latest block.
     case getLatestBlock
+    /// Fetches a block by block ID.
     case getBlockById
+    /// Fetches a block by block height.
     case getBlockByHeight
+    /// Fetches a collection by collection ID.
     case getCollectionById
+    /// Submits a signed transaction.
     case sendTransaction
+    /// Fetches a transaction by transaction ID.
     case getTransactionById
+    /// Fetches the result of a transaction by transaction ID.
     case getTransactionResultById
+    /// Fetches an account at the latest block.
     case getAccountAtLatestBlock
+    /// Fetches an account at a given block height.
     case getAccountByBlockHeight
+    /// Executes a Cadence script at the latest block.
     case executeScriptAtLatestBlock
+    /// Executes a Cadence script at a given block ID.
     case executeScriptAtBlockId
+    /// Executes a Cadence script at a given block height.
     case executeScriptAtBlockHeight
+    /// Fetches events of one type within a block height range.
     case getEventsForHeightRange
+    /// Fetches events of one type within specific blocks.
     case getEventsForBlockIds
+    /// Fetches the network parameters, such as the chain ID.
     case getNetworkParameters
     // Extend as needed (e.g. latest protocol state snapshot).
 }
@@ -206,6 +297,14 @@ public enum FlowRPCMethod: Sendable {
 /// Concrete implementations (e.g. `NIOTransport`) conform to this.
 /// This does not change any existing public Flow APIs; it is used under the hood.
 public protocol FlowTransport: Sendable {
+    /// Executes an RPC against a Flow access node.
+    ///
+    /// - Parameters:
+    ///   - method: The RPC method to call.
+    ///   - request: The request payload for `method`.
+    /// - Returns: The response decoded as `Response`.
+    /// - Throws: An error if the request is invalid for `method`, the call fails, or the response
+    ///   cannot be produced as `Response`.
     func executeRPC<Request: Encodable, Response: Decodable>(
         _ method: FlowRPCMethod,
         request: Request
@@ -221,10 +320,25 @@ public struct NIOTransport: FlowTransport {
     /// Underlying actor-based HTTP API client.
     private let httpAPI: FlowHTTPAPI
 
+    /// Creates a transport for a chain.
+    ///
+    /// - Parameter chainID: The chain whose access node the underlying `FlowHTTPAPI` talks to.
     public init(chainID: Flow.ChainID) {
         httpAPI = FlowHTTPAPI(chainID: chainID)
     }
 
+    /// Executes an RPC by delegating to the underlying `FlowHTTPAPI`.
+    ///
+    /// - Note: `request` must be the type the method expects. For example, `.getLatestBlockHeader`
+    ///   takes a `Flow.BlockStatus`, `.getBlockHeaderById` takes a `Flow.ID`, and
+    ///   `.getBlockHeaderByHeight` takes a `UInt64`.
+    ///
+    /// - Parameters:
+    ///   - method: The RPC method to call.
+    ///   - request: The request payload for `method`.
+    /// - Returns: The response decoded as `Response`.
+    /// - Throws: An error if `request` is not the type `method` expects, if the HTTP call fails, or
+    ///   if the result cannot be returned as `Response`.
     public func executeRPC<Request, Response>(
         _ method: FlowRPCMethod,
         request: Request
