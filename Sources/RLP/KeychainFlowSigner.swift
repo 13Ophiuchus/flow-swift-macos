@@ -113,11 +113,20 @@
     /// only for the duration of a signing call and signed with `P256FlowSigner`
     /// (SHA3-256 pre-hash, raw r||s signature).
     public struct KeychainFlowSigner: FlowSigner {
+        /// The Flow account address this signer signs for.
         public let address: Flow.Address
+        /// The index of the account key on `address` that matches the Keychain private key.
         public let keyIndex: Int
         private let store: KeychainKeyStore
         private let account: String
 
+        /// Creates a signer backed by a Keychain item.
+        ///
+        /// - Parameters:
+        ///   - store: The Keychain key store that holds the private key.
+        ///   - account: The Keychain account name under which the key is stored.
+        ///   - address: The Flow account address to sign for.
+        ///   - keyIndex: The index of the account key that corresponds to the stored private key.
         public init(
             store: KeychainKeyStore,
             account: String,
@@ -130,6 +139,16 @@
             self.keyIndex = keyIndex
         }
 
+        /// Signs `signableData` with the Keychain-backed P-256 key.
+        ///
+        /// The key is loaded from the store for this call only. The data is hashed with
+        /// SHA3-256 before signing, and the signature is returned as raw `r || s` bytes.
+        ///
+        /// - Parameters:
+        ///   - signableData: The payload or envelope message to sign.
+        ///   - transaction: The transaction being signed, if available.
+        /// - Returns: The raw `r || s` signature.
+        /// - Throws: Any error from loading the key from the store or from signing.
         public func sign(
             signableData: Data,
             transaction: Flow.Transaction?
