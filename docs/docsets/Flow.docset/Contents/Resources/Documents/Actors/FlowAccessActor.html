@@ -17,7 +17,7 @@
     <a title="FlowAccessActor Actor Reference"></a>
     <header>
       <div class="content-wrapper">
-        <p><a href="../index.html">Flow Docs</a> (41% documented)</p>
+        <p><a href="../index.html">Flow Docs</a> (49% documented)</p>
         <div class="header-right">
           <form role="search" action="../search.json">
             <input type="text" placeholder="Search documentation" data-typeahead>
@@ -615,7 +615,10 @@
 
                 </div>
               </div>
-            <p>Undocumented</p>
+            <p>An actor that serializes access to the Flow Access API.</p>
+
+<p>It wraps a <code><a href="../Protocols/FlowAccessProtocol.html">FlowAccessProtocol</a></code> client (HTTP by default) and can be reconfigured for another chain
+or replaced with a custom client, for example in tests.</p>
 
           </section>
           <section class="section task-group-section">
@@ -634,7 +637,7 @@
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>The shared instance, using the mainnet HTTP client until <code><a href="../Actors/FlowAccessActor.html#/s:4Flow0A11AccessActorC9configure7chainID9accessAPI10syncConfigyA2AC05ChainF0O_AA0aB8Protocol_pSgSbtYaF">configure(chainID:accessAPI:syncConfig:)</a></code> is called.</p>
 
                       </div>
                       <div class="declaration">
@@ -661,7 +664,7 @@
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Creates an actor backed by an HTTP client for the given chain.</p>
 
                       </div>
                       <div class="declaration">
@@ -671,6 +674,25 @@
                           <pre class="highlight swift"><code><span class="kd">public</span> <span class="nf">init</span><span class="p">(</span><span class="nv">initialChainID</span><span class="p">:</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">ChainID</span> <span class="o">=</span> <span class="o">.</span><span class="n">mainnet</span><span class="p">)</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>initialChainID</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The chain to connect to. Defaults to <code>.mainnet</code>.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
                     </section>
                   </div>
@@ -728,7 +750,7 @@ state from concurrent test suites.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>The access client currently used for all requests.</p>
 
                       </div>
                       <div class="declaration">
@@ -758,7 +780,12 @@ state from concurrent test suites.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Checks that the access node is reachable.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    Errors thrown by the underlying access client, such as network or decoding failures.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -768,6 +795,10 @@ state from concurrent test suites.</p>
                           <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">ping</span><span class="p">()</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt">Bool</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p><code>true</code> when the node responds.</p>
                       </div>
                     </section>
                   </div>
@@ -788,7 +819,12 @@ state from concurrent test suites.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Fetches the header of the latest block.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    Errors thrown by the underlying access client, such as network or decoding failures.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -800,6 +836,25 @@ state from concurrent test suites.</p>
 <span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">BlockHeader</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>blockStatus</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>Whether to use the latest finalized or sealed block. Defaults to <code>.final</code>.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
                     </section>
                   </div>
@@ -820,7 +875,12 @@ state from concurrent test suites.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Fetches a block header by block ID.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    Errors thrown by the underlying access client, such as network or decoding failures.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -830,6 +890,25 @@ state from concurrent test suites.</p>
                           <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">getBlockHeaderById</span><span class="p">(</span><span class="nv">id</span><span class="p">:</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">ID</span><span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">BlockHeader</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>id</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The block ID.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
                     </section>
                   </div>
@@ -850,7 +929,12 @@ state from concurrent test suites.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Fetches a block header by block height.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    Errors thrown by the underlying access client, such as network or decoding failures.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -860,6 +944,25 @@ state from concurrent test suites.</p>
                           <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">getBlockHeaderByHeight</span><span class="p">(</span><span class="nv">height</span><span class="p">:</span> <span class="kt">UInt64</span><span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">BlockHeader</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>height</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The block height.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
                     </section>
                   </div>
@@ -880,7 +983,12 @@ state from concurrent test suites.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Fetches the latest block, selected by block status.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    Errors thrown by the underlying access client, such as network or decoding failures.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -892,6 +1000,25 @@ state from concurrent test suites.</p>
 <span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">Block</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>blockStatus</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>Whether to use the latest finalized or sealed block. Defaults to <code>.final</code>.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
                     </section>
                   </div>
@@ -912,7 +1039,12 @@ state from concurrent test suites.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Fetches the latest block, selected by a sealed flag.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    Errors thrown by the underlying access client, such as network or decoding failures.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -924,6 +1056,25 @@ state from concurrent test suites.</p>
 <span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">Block</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>sealed</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>When <code>true</code>, returns the latest sealed block; otherwise the latest finalized block. Defaults to <code>true</code>.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
                     </section>
                   </div>
@@ -944,7 +1095,12 @@ state from concurrent test suites.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Fetches a block by ID.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    Errors thrown by the underlying access client, such as network or decoding failures.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -954,6 +1110,25 @@ state from concurrent test suites.</p>
                           <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">getBlockById</span><span class="p">(</span><span class="nv">id</span><span class="p">:</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">ID</span><span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">Block</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>id</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The block ID.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
                     </section>
                   </div>
@@ -974,7 +1149,12 @@ state from concurrent test suites.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Fetches a block by height.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    Errors thrown by the underlying access client, such as network or decoding failures.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -984,6 +1164,25 @@ state from concurrent test suites.</p>
                           <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">getBlockByHeight</span><span class="p">(</span><span class="nv">height</span><span class="p">:</span> <span class="kt">UInt64</span><span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">Block</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>height</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The block height.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
                     </section>
                   </div>
@@ -1004,7 +1203,12 @@ state from concurrent test suites.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Fetches a collection by ID.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    Errors thrown by the underlying access client, such as network or decoding failures.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -1014,6 +1218,25 @@ state from concurrent test suites.</p>
                           <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">getCollectionById</span><span class="p">(</span><span class="nv">id</span><span class="p">:</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">ID</span><span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">Collection</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>id</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The collection ID.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
                     </section>
                   </div>
@@ -1034,7 +1257,12 @@ state from concurrent test suites.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Submits a signed transaction to the network.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    Errors thrown by the underlying access client, such as network or decoding failures.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -1046,6 +1274,29 @@ state from concurrent test suites.</p>
 <span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">ID</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>transaction</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The signed transaction.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>The transaction ID. This confirms submission only; use <code><a href="../Actors/FlowAccessActor.html#/s:4Flow0A11AccessActorC24getTransactionResultById2idA2AC0eF0VAF2IDV_tYaKF">getTransactionResultById(id:)</a></code> to check execution.</p>
                       </div>
                     </section>
                   </div>
@@ -1066,7 +1317,12 @@ state from concurrent test suites.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Fetches a transaction by ID.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    Errors thrown by the underlying access client, such as network or decoding failures.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -1076,6 +1332,25 @@ state from concurrent test suites.</p>
                           <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">getTransactionById</span><span class="p">(</span><span class="nv">id</span><span class="p">:</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">ID</span><span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">Transaction</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>id</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The transaction ID.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
                     </section>
                   </div>
@@ -1096,7 +1371,12 @@ state from concurrent test suites.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Fetches the result of a transaction, including its status and emitted events.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    Errors thrown by the underlying access client, such as network or decoding failures.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -1106,6 +1386,25 @@ state from concurrent test suites.</p>
                           <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">getTransactionResultById</span><span class="p">(</span><span class="nv">id</span><span class="p">:</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">ID</span><span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">TransactionResult</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>id</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The transaction ID.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
                     </section>
                   </div>
@@ -1126,7 +1425,12 @@ state from concurrent test suites.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Fetches an account at the latest block.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    Errors thrown by the underlying access client, such as network or decoding failures.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -1139,6 +1443,37 @@ state from concurrent test suites.</p>
 <span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">Account</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>address</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The account address.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>blockStatus</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>Whether to use the latest finalized or sealed block. Defaults to <code>.final</code>.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
                     </section>
                   </div>
@@ -1159,7 +1494,12 @@ state from concurrent test suites.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Fetches an account at the latest block, using the address as a string.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    Errors thrown by the underlying access client, such as network or decoding failures.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -1172,6 +1512,37 @@ state from concurrent test suites.</p>
 <span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">Account</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>address</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The account address as a hex string.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>blockStatus</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>Whether to use the latest finalized or sealed block. Defaults to <code>.final</code>.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
                     </section>
                   </div>
@@ -1192,7 +1563,12 @@ state from concurrent test suites.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Fetches an account as of a given block height.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    Errors thrown by the underlying access client, such as network or decoding failures.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -1205,6 +1581,37 @@ state from concurrent test suites.</p>
 <span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">Account</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>address</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The account address.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>height</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The block height.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
                     </section>
                   </div>
@@ -1225,7 +1632,12 @@ state from concurrent test suites.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Runs a read-only Cadence script against the latest block.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    Errors thrown by the underlying access client, such as network or decoding failures.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -1239,6 +1651,53 @@ state from concurrent test suites.</p>
 <span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">ScriptResponse</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>script</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The Cadence script.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>arguments</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The script arguments.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>blockStatus</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>Whether to use the latest finalized or sealed block. Defaults to <code>.final</code>.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>The script response.</p>
                       </div>
                     </section>
                   </div>
@@ -1259,7 +1718,12 @@ state from concurrent test suites.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Runs a read-only Cadence script against the block with the given ID.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    Errors thrown by the underlying access client, such as network or decoding failures.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -1273,6 +1737,53 @@ state from concurrent test suites.</p>
 <span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">ScriptResponse</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>script</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The Cadence script.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>blockId</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The block ID.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>arguments</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The script arguments.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>The script response.</p>
                       </div>
                     </section>
                   </div>
@@ -1293,7 +1804,12 @@ state from concurrent test suites.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Runs a read-only Cadence script against the block at the given height.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    Errors thrown by the underlying access client, such as network or decoding failures.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -1307,6 +1823,53 @@ state from concurrent test suites.</p>
 <span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">ScriptResponse</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>script</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The Cadence script.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>height</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The block height.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>arguments</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The script arguments.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>The script response.</p>
                       </div>
                     </section>
                   </div>
@@ -1327,7 +1890,12 @@ state from concurrent test suites.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Fetches events of one type over a range of block heights.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    Errors thrown by the underlying access client, such as network or decoding failures.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -1340,6 +1908,41 @@ state from concurrent test suites.</p>
 <span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="p">[</span><span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">Event</span><span class="o">.</span><span class="kt">Result</span><span class="p">]</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>type</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The fully qualified event type, for example <code>A.1654653399040a61.FlowToken.TokensDeposited</code>.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>range</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The inclusive range of block heights.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>The events grouped per block.</p>
                       </div>
                     </section>
                   </div>
@@ -1360,7 +1963,12 @@ state from concurrent test suites.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Fetches events of one type from specific blocks.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    Errors thrown by the underlying access client, such as network or decoding failures.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -1373,6 +1981,41 @@ state from concurrent test suites.</p>
 <span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="p">[</span><span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">Event</span><span class="o">.</span><span class="kt">Result</span><span class="p">]</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>type</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The fully qualified event type.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>ids</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The IDs of the blocks to search.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>The events grouped per block.</p>
                       </div>
                     </section>
                   </div>
@@ -1393,7 +2036,12 @@ state from concurrent test suites.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Fetches the chain ID reported by the connected node.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    Errors thrown by the underlying access client, such as network or decoding failures.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -1403,6 +2051,10 @@ state from concurrent test suites.</p>
                           <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">getNetworkParameters</span><span class="p">()</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">ChainID</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>The node&rsquo;s chain ID.</p>
                       </div>
                     </section>
                   </div>
