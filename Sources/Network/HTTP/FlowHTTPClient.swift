@@ -14,10 +14,14 @@ import Foundation
 /// HTTP implementation of the Flow access API, using URLSession.
 /// Concurrency-safe via actor isolation.
 public actor FlowHTTPAPI: FlowAccessProtocol {
+    /// The shared HTTP client, configured for mainnet.
     public static let client = FlowHTTPAPI()
 
+    /// The chain this client talks to. It selects the HTTP node and the address set used to resolve script imports.
     public var chainID: Flow.ChainID
 
+    /// Creates an HTTP client for a chain.
+    /// - Parameter chainID: The chain to connect to. Defaults to `.mainnet`.
     public init(chainID: Flow.ChainID = .mainnet) {
         self.chainID = chainID
     }
@@ -131,6 +135,9 @@ public actor FlowHTTPAPI: FlowAccessProtocol {
 
     // MARK: - FlowAccessProtocol
 
+    /// Checks that the node is reachable by fetching the latest block header.
+    /// - Returns: `true` if a header with a height above zero is returned; `false` if the response is empty or the height is zero.
+    /// - Throws: Errors from the request, such as a non-2xx response, a 400 error message from the node, or a decoding failure.
     public func ping() async throws -> Bool {
         let result: [Flow.BlockHeaderResponse] = try await request(Flow.AccessEndpoint.ping)
         guard let block = result.first else {
@@ -139,11 +146,17 @@ public actor FlowHTTPAPI: FlowAccessProtocol {
         return block.header.height > 0
     }
 
+    /// Fetches the chain ID reported by the node.
+    /// - Returns: The node's chain ID.
+    /// - Throws: Errors from the request, such as a non-2xx response, a 400 error message from the node, or a decoding failure.
     public func getNetworkParameters() async throws -> Flow.ChainID {
         let result: Flow.NetworkResponse = try await request(Flow.AccessEndpoint.getNetwork)
         return result.chainId
     }
 
+    /// Fetches the header of the latest block.
+    /// - Parameter blockStatus: Whether to use the latest finalized or sealed block.
+    /// - Throws: `Flow.FError.invaildResponse` if the node returns no result, or request errors.
     public func getLatestBlockHeader(
         blockStatus: Flow.BlockStatus
     ) async throws -> Flow.BlockHeader {
@@ -156,6 +169,9 @@ public actor FlowHTTPAPI: FlowAccessProtocol {
         return block.header
     }
 
+    /// Fetches a block header by block ID.
+    /// - Parameter id: The block ID.
+    /// - Throws: `Flow.FError.invaildResponse` if the node returns no result, or request errors.
     public func getBlockHeaderById(id: Flow.ID) async throws -> Flow.BlockHeader {
         let result: [Flow.BlockHeaderResponse] = try await request(
             Flow.AccessEndpoint.getBlockById(id: id)
@@ -166,6 +182,9 @@ public actor FlowHTTPAPI: FlowAccessProtocol {
         return block.header
     }
 
+    /// Fetches a block header by block height.
+    /// - Parameter height: The block height.
+    /// - Throws: `Flow.FError.invaildResponse` if the node returns no result, or request errors.
     public func getBlockHeaderByHeight(height: UInt64) async throws -> Flow.BlockHeader {
         let result: [Flow.BlockHeaderResponse] = try await request(
             Flow.AccessEndpoint.getBlockByHeight(height: height)
@@ -176,6 +195,9 @@ public actor FlowHTTPAPI: FlowAccessProtocol {
         return block.header
     }
 
+    /// Fetches the latest block.
+    /// - Parameter blockStatus: Whether to use the latest finalized or sealed block.
+    /// - Throws: `Flow.FError.invaildResponse` if the node returns no result, or request errors.
     public func getLatestBlock(
         blockStatus: Flow.BlockStatus
     ) async throws -> Flow.Block {
@@ -188,6 +210,9 @@ public actor FlowHTTPAPI: FlowAccessProtocol {
         return block.toFlowBlock()
     }
 
+    /// Fetches a block by ID.
+    /// - Parameter id: The block ID.
+    /// - Throws: `Flow.FError.invaildResponse` if the node returns no result, or request errors.
     public func getBlockById(id: Flow.ID) async throws -> Flow.Block {
         let result: [Flow.BlockResponse] = try await request(
             Flow.AccessEndpoint.getBlockById(id: id)
@@ -198,6 +223,9 @@ public actor FlowHTTPAPI: FlowAccessProtocol {
         return block.toFlowBlock()
     }
 
+    /// Fetches a block by height.
+    /// - Parameter height: The block height.
+    /// - Throws: `Flow.FError.invaildResponse` if the node returns no result, or request errors.
     public func getBlockByHeight(height: UInt64) async throws -> Flow.Block {
         let result: [Flow.BlockResponse] = try await request(
             Flow.AccessEndpoint.getBlockByHeight(height: height)
@@ -208,10 +236,17 @@ public actor FlowHTTPAPI: FlowAccessProtocol {
         return block.toFlowBlock()
     }
 
+    /// Fetches a collection by ID.
+    /// - Parameter id: The collection ID.
+    /// - Throws: Errors from the request, such as a non-2xx response, a 400 error message from the node, or a decoding failure.
     public func getCollectionById(id: Flow.ID) async throws -> Flow.Collection {
         try await request(Flow.AccessEndpoint.getCollectionById(id: id))
     }
 
+    /// Submits a signed transaction to the network.
+    /// - Parameter transaction: The signed transaction.
+    /// - Returns: The transaction ID. This confirms submission only, not execution.
+    /// - Throws: Errors from the request, such as a non-2xx response, a 400 error message from the node, or a decoding failure.
     public func sendTransaction(
         transaction: Flow.Transaction
     ) async throws -> Flow.ID {
@@ -221,16 +256,27 @@ public actor FlowHTTPAPI: FlowAccessProtocol {
         return result.id
     }
 
+    /// Fetches a transaction by ID.
+    /// - Parameter id: The transaction ID.
+    /// - Throws: Errors from the request, such as a non-2xx response, a 400 error message from the node, or a decoding failure.
     public func getTransactionById(id: Flow.ID) async throws -> Flow.Transaction {
         try await request(Flow.AccessEndpoint.getTransactionById(id: id))
     }
 
+    /// Fetches the result of a transaction, including its status and events.
+    /// - Parameter id: The transaction ID.
+    /// - Throws: Errors from the request, such as a non-2xx response, a 400 error message from the node, or a decoding failure.
     public func getTransactionResultById(
         id: Flow.ID
     ) async throws -> Flow.TransactionResult {
         try await request(Flow.AccessEndpoint.getTransactionResultById(id: id))
     }
 
+    /// Fetches an account at the latest block.
+    /// - Parameters:
+    ///   - address: The account address.
+    ///   - blockStatus: Whether to use the latest finalized or sealed block.
+    /// - Throws: Errors from the request, such as a non-2xx response, a 400 error message from the node, or a decoding failure.
     public func getAccountAtLatestBlock(
         address: Flow.Address,
         blockStatus: Flow.BlockStatus
@@ -243,6 +289,11 @@ public actor FlowHTTPAPI: FlowAccessProtocol {
         )
     }
 
+    /// Fetches an account as of a given block height.
+    /// - Parameters:
+    ///   - address: The account address.
+    ///   - height: The block height.
+    /// - Throws: Errors from the request, such as a non-2xx response, a 400 error message from the node, or a decoding failure.
     public func getAccountByBlockHeight(
         address: Flow.Address,
         height: UInt64
@@ -252,6 +303,15 @@ public actor FlowHTTPAPI: FlowAccessProtocol {
         )
     }
 
+    /// Runs a read-only Cadence script against the latest block.
+    ///
+    /// Import placeholders in the script are resolved for this client's `chainID` before it is sent.
+    /// - Parameters:
+    ///   - script: The Cadence script.
+    ///   - arguments: The script arguments.
+    ///   - blockStatus: Whether to use the latest finalized or sealed block.
+    /// - Returns: The script response.
+    /// - Throws: Errors from the request, such as a non-2xx response, a 400 error message from the node, or a decoding failure.
     public func executeScriptAtLatestBlock(
         script: Flow.Script,
         arguments: [Flow.Argument],
@@ -270,6 +330,15 @@ public actor FlowHTTPAPI: FlowAccessProtocol {
         )
     }
 
+    /// Runs a read-only Cadence script against the block with the given ID.
+    ///
+    /// Import placeholders in the script are resolved for this client's `chainID` before it is sent.
+    /// - Parameters:
+    ///   - script: The Cadence script.
+    ///   - blockId: The block ID.
+    ///   - arguments: The script arguments.
+    /// - Returns: The script response.
+    /// - Throws: Errors from the request, such as a non-2xx response, a 400 error message from the node, or a decoding failure.
     public func executeScriptAtBlockId(
         script: Flow.Script,
         blockId: Flow.ID,
@@ -288,6 +357,15 @@ public actor FlowHTTPAPI: FlowAccessProtocol {
         )
     }
 
+    /// Runs a read-only Cadence script against the block at the given height.
+    ///
+    /// Import placeholders in the script are resolved for this client's `chainID` before it is sent.
+    /// - Parameters:
+    ///   - script: The Cadence script.
+    ///   - height: The block height.
+    ///   - arguments: The script arguments.
+    /// - Returns: The script response.
+    /// - Throws: Errors from the request, such as a non-2xx response, a 400 error message from the node, or a decoding failure.
     public func executeScriptAtBlockHeight(
         script: Flow.Script,
         height: UInt64,
@@ -306,6 +384,12 @@ public actor FlowHTTPAPI: FlowAccessProtocol {
         )
     }
 
+    /// Fetches events of one type over a range of block heights.
+    /// - Parameters:
+    ///   - type: The fully qualified event type.
+    ///   - range: The inclusive range of block heights.
+    /// - Returns: The events grouped per block.
+    /// - Throws: Errors from the request, such as a non-2xx response, a 400 error message from the node, or a decoding failure.
     public func getEventsForHeightRange(
         type: String,
         range: ClosedRange<UInt64>
@@ -315,6 +399,12 @@ public actor FlowHTTPAPI: FlowAccessProtocol {
         )
     }
 
+    /// Fetches events of one type from specific blocks.
+    /// - Parameters:
+    ///   - type: The fully qualified event type.
+    ///   - ids: The IDs of the blocks to search.
+    /// - Returns: The events grouped per block.
+    /// - Throws: Errors from the request, such as a non-2xx response, a 400 error message from the node, or a decoding failure.
     public func getEventsForBlockIds(
         type: String,
         ids: Set<Flow.ID>
