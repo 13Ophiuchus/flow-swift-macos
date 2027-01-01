@@ -17,7 +17,7 @@
     <a title="NIOTransport Structure Reference"></a>
     <header>
       <div class="content-wrapper">
-        <p><a href="../index.html">Flow Docs</a> (33% documented)</p>
+        <p><a href="../index.html">Flow Docs</a> (41% documented)</p>
         <div class="header-right">
           <form role="search" action="../search.json">
             <input type="text" placeholder="Search documentation" data-typeahead>
@@ -636,7 +636,7 @@ You can progressively move implementations to a true NIO HTTP/gRPC client.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Creates a transport for a chain.</p>
 
                       </div>
                       <div class="declaration">
@@ -646,6 +646,25 @@ You can progressively move implementations to a true NIO HTTP/gRPC client.</p>
                           <pre class="highlight swift"><code><span class="kd">public</span> <span class="nf">init</span><span class="p">(</span><span class="nv">chainID</span><span class="p">:</span> <span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">ChainID</span><span class="p">)</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>chainID</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The chain whose access node the underlying <code><a href="../Actors/FlowHTTPAPI.html">FlowHTTPAPI</a></code> talks to.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
                     </section>
                   </div>
@@ -666,7 +685,19 @@ You can progressively move implementations to a true NIO HTTP/gRPC client.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Executes an RPC by delegating to the underlying <code><a href="../Actors/FlowHTTPAPI.html">FlowHTTPAPI</a></code>.</p>
+<div class="aside aside-note">
+    <p class="aside-title">Note</p>
+    <p><code>request</code> must be the type the method expects. For example, <code>.getLatestBlockHeader</code>
+takes a <code><a href="../Classes/Flow/BlockStatus.html">Flow.BlockStatus</a></code>, <code>.getBlockHeaderById</code> takes a <code><a href="../Classes/Flow/ID.html">Flow.ID</a></code>, and
+<code>.getBlockHeaderByHeight</code> takes a <code>UInt64</code>.</p>
+
+</div><div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    <p>An error if <code>request</code> is not the type <code>method</code> expects, if the HTTP call fails, or
+if the result cannot be returned as <code>Response</code>.</p>
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -679,6 +710,41 @@ You can progressively move implementations to a true NIO HTTP/gRPC client.</p>
 <span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt">Response</span> <span class="k">where</span> <span class="kt">Request</span><span class="p">:</span> <span class="kt">Encodable</span><span class="p">,</span> <span class="kt">Response</span><span class="p">:</span> <span class="kt">Decodable</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>method</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The RPC method to call.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>request</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The request payload for <code>method</code>.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>The response decoded as <code>Response</code>.</p>
                       </div>
                     </section>
                   </div>

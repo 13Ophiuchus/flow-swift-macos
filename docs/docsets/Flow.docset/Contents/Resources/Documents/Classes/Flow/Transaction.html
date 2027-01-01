@@ -17,7 +17,7 @@
     <a title="Transaction Structure Reference"></a>
     <header>
       <div class="content-wrapper">
-        <p><a href="../../index.html">Flow Docs</a> (33% documented)</p>
+        <p><a href="../../index.html">Flow Docs</a> (41% documented)</p>
         <div class="header-right">
           <form role="search" action="../../search.json">
             <input type="text" placeholder="Search documentation" data-typeahead>
@@ -881,7 +881,7 @@ More detail here: <a href="https://docs.onflow.org/flow-go-sdk/building-transact
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Creates a transaction with a <code>BigUInt</code> gas limit.</p>
 
                       </div>
                       <div class="declaration">
@@ -902,6 +902,121 @@ More detail here: <a href="https://docs.onflow.org/flow-go-sdk/building-transact
 
                         </div>
                       </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>script</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The Cadence script to run.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>arguments</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The arguments passed to the script, in order.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>referenceBlockId</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The ID of the reference block the transaction is built against.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>gasLimit</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The computation (gas) limit.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>proposalKey</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The proposal key, which provides the sequence number.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>payer</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The account that pays for the transaction.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>authorizers</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The accounts that authorize the transaction.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>payloadSignatures</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>Existing payload signatures. Defaults to none.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>envelopeSignatures</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>Existing envelope signatures. Defaults to none.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
                     </section>
                   </div>
                 </li>
@@ -918,7 +1033,7 @@ More detail here: <a href="https://docs.onflow.org/flow-go-sdk/building-transact
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Creates a transaction with a <code>UInt64</code> gas limit.</p>
 
                       </div>
                       <div class="declaration">
@@ -939,6 +1054,121 @@ More detail here: <a href="https://docs.onflow.org/flow-go-sdk/building-transact
 
                         </div>
                       </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>script</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The Cadence script to run.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>arguments</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The arguments passed to the script, in order.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>referenceBlockId</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The ID of the reference block the transaction is built against.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>gasLimit</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The computation (gas) limit.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>proposalKey</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The proposal key, which provides the sequence number.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>payer</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The account that pays for the transaction.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>authorizers</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The accounts that authorize the transaction.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>payloadSignatures</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>Existing payload signatures. Defaults to none.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>envelopeSignatures</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>Existing envelope signatures. Defaults to none.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
                     </section>
                   </div>
                 </li>
@@ -955,7 +1185,9 @@ More detail here: <a href="https://docs.onflow.org/flow-go-sdk/building-transact
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Returns a copy of the transaction with the supplied values replacing the current ones.</p>
+
+<p>Any parameter left as <code>nil</code> keeps the transaction&rsquo;s current value.</p>
 
                       </div>
                       <div class="declaration">
@@ -975,6 +1207,125 @@ More detail here: <a href="https://docs.onflow.org/flow-go-sdk/building-transact
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">Transaction</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>script</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>A replacement script.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>arguments</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>Replacement arguments.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>referenceBlockId</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>A replacement reference block ID.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>gasLimit</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>A replacement gas limit.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>proposalKey</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>A replacement proposal key.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>payer</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>A replacement payer.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>authorizers</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>Replacement authorizers.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>payloadSignatures</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>Replacement payload signatures.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>envelopeSignatures</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>Replacement envelope signatures.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>The updated transaction. The receiver is not modified.</p>
                       </div>
                     </section>
                   </div>
@@ -1154,7 +1505,7 @@ More detail here: <a href="https://docs.onflow.org/flow-go-sdk/building-transact
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Replaces the transaction&rsquo;s script.</p>
 
                       </div>
                       <div class="declaration">
@@ -1164,6 +1515,25 @@ More detail here: <a href="https://docs.onflow.org/flow-go-sdk/building-transact
                           <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">mutating</span> <span class="kd">func</span> <span class="nf">updateScript</span><span class="p">(</span><span class="nv">script</span><span class="p">:</span> <span class="kt"><a href="../../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt"><a href="../../Classes/Flow/Script.html">Script</a></span><span class="p">)</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>script</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The new Cadence script.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
                     </section>
                   </div>
@@ -1181,7 +1551,7 @@ More detail here: <a href="https://docs.onflow.org/flow-go-sdk/building-transact
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Appends a payload signature and keeps the list sorted.</p>
 
                       </div>
                       <div class="declaration">
@@ -1191,6 +1561,25 @@ More detail here: <a href="https://docs.onflow.org/flow-go-sdk/building-transact
                           <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">mutating</span> <span class="kd">func</span> <span class="nf">addPayloadSignature</span><span class="p">(</span><span class="n">_</span> <span class="nv">signature</span><span class="p">:</span> <span class="kt"><a href="../../Classes/Flow/TransactionSignature.html">TransactionSignature</a></span><span class="p">)</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>signature</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The signature to add.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
                     </section>
                   </div>
@@ -1208,7 +1597,11 @@ More detail here: <a href="https://docs.onflow.org/flow-go-sdk/building-transact
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Adds a payload signature for a signer&rsquo;s key, unless one already exists for the same
+address and key index.</p>
+
+<p>The signer index is taken from the transaction&rsquo;s signers (proposer, payer, then
+authorizers) and is <code>-1</code> when the address is not one of them.</p>
 
                       </div>
                       <div class="declaration">
@@ -1218,6 +1611,49 @@ More detail here: <a href="https://docs.onflow.org/flow-go-sdk/building-transact
                           <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">mutating</span> <span class="kd">func</span> <span class="nf">addPayloadSignature</span><span class="p">(</span><span class="nv">address</span><span class="p">:</span> <span class="kt"><a href="../../Classes/Flow/Address.html">Address</a></span><span class="p">,</span> <span class="nv">keyIndex</span><span class="p">:</span> <span class="kt">Int</span><span class="p">,</span> <span class="nv">signature</span><span class="p">:</span> <span class="kt">Data</span><span class="p">)</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>address</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The signing account&rsquo;s address.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>keyIndex</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The index of the key used to sign.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>signature</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The signature bytes.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
                     </section>
                   </div>
@@ -1235,7 +1671,11 @@ More detail here: <a href="https://docs.onflow.org/flow-go-sdk/building-transact
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Adds an envelope signature for a signer&rsquo;s key, unless one already exists for the same
+address and key index.</p>
+
+<p>The signer index is taken from the transaction&rsquo;s signers (proposer, payer, then
+authorizers) and is <code>-1</code> when the address is not one of them.</p>
 
                       </div>
                       <div class="declaration">
@@ -1245,6 +1685,49 @@ More detail here: <a href="https://docs.onflow.org/flow-go-sdk/building-transact
                           <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">mutating</span> <span class="kd">func</span> <span class="nf">addEnvelopeSignature</span><span class="p">(</span><span class="nv">address</span><span class="p">:</span> <span class="kt"><a href="../../Classes/Flow/Address.html">Address</a></span><span class="p">,</span> <span class="nv">keyIndex</span><span class="p">:</span> <span class="kt">Int</span><span class="p">,</span> <span class="nv">signature</span><span class="p">:</span> <span class="kt">Data</span><span class="p">)</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>address</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The signing account&rsquo;s address.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>keyIndex</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The index of the key used to sign.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>signature</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The signature bytes.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
                     </section>
                   </div>
@@ -1262,7 +1745,7 @@ More detail here: <a href="https://docs.onflow.org/flow-go-sdk/building-transact
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Appends an envelope signature and keeps the list sorted.</p>
 
                       </div>
                       <div class="declaration">
@@ -1272,6 +1755,25 @@ More detail here: <a href="https://docs.onflow.org/flow-go-sdk/building-transact
                           <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">mutating</span> <span class="kd">func</span> <span class="nf">addEnvelopeSignature</span><span class="p">(</span><span class="n">_</span> <span class="nv">signature</span><span class="p">:</span> <span class="kt"><a href="../../Classes/Flow/TransactionSignature.html">TransactionSignature</a></span><span class="p">)</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>signature</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The signature to add.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
                     </section>
                   </div>
@@ -1595,7 +2097,7 @@ More detail here: <a href="https://docs.onflow.org/flow-go-sdk/building-transact
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>A signature and the indexes that identify its signer and key within an envelope.</p>
 
                         <a href="../../Classes/Flow/Transaction/EnvelopeSignature.html" class="slightly-smaller">See more</a>
                       </div>
@@ -1623,7 +2125,7 @@ More detail here: <a href="https://docs.onflow.org/flow-go-sdk/building-transact
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>A payload envelope together with the signatures over it.</p>
 
                       </div>
                       <div class="declaration">

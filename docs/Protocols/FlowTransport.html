@@ -17,7 +17,7 @@
     <a title="FlowTransport Protocol Reference"></a>
     <header>
       <div class="content-wrapper">
-        <p><a href="../index.html">Flow Docs</a> (33% documented)</p>
+        <p><a href="../index.html">Flow Docs</a> (41% documented)</p>
         <div class="header-right">
           <form role="search" action="../search.json">
             <input type="text" placeholder="Search documentation" data-typeahead>
@@ -639,7 +639,13 @@ This does not change any existing public Flow APIs; it is used under the hood.</
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Executes an RPC against a Flow access node.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    An error if the request is invalid for <code>method</code>, the call fails, or the response
+cannot be produced as <code>Response</code>.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -652,6 +658,41 @@ This does not change any existing public Flow APIs; it is used under the hood.</
 <span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt">Response</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>method</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The RPC method to call.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>request</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The request payload for <code>method</code>.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>The response decoded as <code>Response</code>.</p>
                       </div>
                     </section>
                   </div>
