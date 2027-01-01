@@ -17,7 +17,7 @@
     <a title="FlowEventFilter Structure Reference"></a>
     <header>
       <div class="content-wrapper">
-        <p><a href="../index.html">Flow Docs</a> (31% documented)</p>
+        <p><a href="../index.html">Flow Docs</a> (33% documented)</p>
         <div class="header-right">
           <form role="search" action="../search.json">
             <input type="text" placeholder="Search documentation" data-typeahead>
@@ -635,7 +635,7 @@ entry is delivered. Addresses are stored without <code>0x</code>, as the node ex
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Fully qualified event types to match, such as <code>A.&lt;address&gt;.&lt;Contract&gt;.&lt;Event&gt;</code> or <code>flow.&lt;Event&gt;</code>.</p>
 
                       </div>
                       <div class="declaration">
@@ -662,7 +662,7 @@ entry is delivered. Addresses are stored without <code>0x</code>, as the node ex
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Account addresses to match, stored as 16 lowercase hex characters without the <code>0x</code> prefix.</p>
 
                       </div>
                       <div class="declaration">
@@ -689,7 +689,7 @@ entry is delivered. Addresses are stored without <code>0x</code>, as the node ex
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Fully qualified contract identifiers to match, in the form <code>A.&lt;address&gt;.&lt;Contract&gt;</code>.</p>
 
                       </div>
                       <div class="declaration">
@@ -716,7 +716,14 @@ entry is delivered. Addresses are stored without <code>0x</code>, as the node ex
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Undocumented</p>
+                        <p>Creates a filter after validating and normalizing every value.</p>
+
+<p>Addresses are lowercased and stripped of <code>0x</code>, and duplicates are removed.</p>
+<div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    <code><a href="../Classes/Flow/FError.html">Flow.FError</a></code> if any value is malformed, or if all three lists are empty.
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -730,6 +737,49 @@ entry is delivered. Addresses are stored without <code>0x</code>, as the node ex
 <span class="p">)</span> <span class="k">throws</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>eventTypes</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>Event types to match, such as <code>A.&lt;address&gt;.&lt;Contract&gt;.&lt;Event&gt;</code> or <code>flow.&lt;Event&gt;</code>.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>addresses</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>Account addresses to match, with or without the <code>0x</code> prefix.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>contracts</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>Contract identifiers to match, in the form <code>A.&lt;address&gt;.&lt;Contract&gt;</code>.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
                     </section>
                   </div>
@@ -766,7 +816,7 @@ entry is delivered. Addresses are stored without <code>0x</code>, as the node ex
           </section>
         </section>
         <section id="footer">
-          <p>&copy; 2026 <a class="link" href="" target="_blank" rel="external noopener"></a>. All rights reserved. (Last updated: 2026-12-31)</p>
+          <p>&copy; 2027 <a class="link" href="" target="_blank" rel="external noopener"></a>. All rights reserved. (Last updated: 2027-01-01)</p>
           <p>Generated by <a class="link" href="https://github.com/realm/jazzy" target="_blank" rel="external noopener">jazzy ♪♫ v0.15.5</a>, a <a class="link" href="https://realm.io" target="_blank" rel="external noopener">Realm</a> project.</p>
         </section>
       </article>
