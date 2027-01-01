@@ -65,6 +65,18 @@ public extension Flow {
         /// The list of envelope signature
         public var envelopeSignatures: [TransactionSignature] = []
 
+        /// Creates a transaction with a `BigUInt` gas limit.
+        ///
+        /// - Parameters:
+        ///   - script: The Cadence script to run.
+        ///   - arguments: The arguments passed to the script, in order.
+        ///   - referenceBlockId: The ID of the reference block the transaction is built against.
+        ///   - gasLimit: The computation (gas) limit.
+        ///   - proposalKey: The proposal key, which provides the sequence number.
+        ///   - payer: The account that pays for the transaction.
+        ///   - authorizers: The accounts that authorize the transaction.
+        ///   - payloadSignatures: Existing payload signatures. Defaults to none.
+        ///   - envelopeSignatures: Existing envelope signatures. Defaults to none.
         public init(
             script: Flow.Script,
             arguments: [Flow.Argument],
@@ -87,6 +99,18 @@ public extension Flow {
             self.envelopeSignatures = envelopeSignatures
         }
 
+        /// Creates a transaction with a `UInt64` gas limit.
+        ///
+        /// - Parameters:
+        ///   - script: The Cadence script to run.
+        ///   - arguments: The arguments passed to the script, in order.
+        ///   - referenceBlockId: The ID of the reference block the transaction is built against.
+        ///   - gasLimit: The computation (gas) limit.
+        ///   - proposalKey: The proposal key, which provides the sequence number.
+        ///   - payer: The account that pays for the transaction.
+        ///   - authorizers: The accounts that authorize the transaction.
+        ///   - payloadSignatures: Existing payload signatures. Defaults to none.
+        ///   - envelopeSignatures: Existing envelope signatures. Defaults to none.
         public init(
             script: Flow.Script,
             arguments: [Flow.Argument],
@@ -109,6 +133,21 @@ public extension Flow {
             self.envelopeSignatures = envelopeSignatures
         }
 
+        /// Returns a copy of the transaction with the supplied values replacing the current ones.
+        ///
+        /// Any parameter left as `nil` keeps the transaction's current value.
+        ///
+        /// - Parameters:
+        ///   - script: A replacement script.
+        ///   - arguments: Replacement arguments.
+        ///   - referenceBlockId: A replacement reference block ID.
+        ///   - gasLimit: A replacement gas limit.
+        ///   - proposalKey: A replacement proposal key.
+        ///   - payer: A replacement payer.
+        ///   - authorizers: Replacement authorizers.
+        ///   - payloadSignatures: Replacement payload signatures.
+        ///   - envelopeSignatures: Replacement envelope signatures.
+        /// - Returns: The updated transaction. The receiver is not modified.
         public func buildUpOn(
             script: Flow.Script? = nil,
             arguments: [Flow.Argument]? = nil,
@@ -210,15 +249,31 @@ public extension Flow {
             return signer
         }
 
+        /// Replaces the transaction's script.
+        ///
+        /// - Parameter script: The new Cadence script.
         public mutating func updateScript(script: Flow.Script) {
             self.script = script
         }
 
+        /// Appends a payload signature and keeps the list sorted.
+        ///
+        /// - Parameter signature: The signature to add.
         public mutating func addPayloadSignature(_ signature: TransactionSignature) {
             payloadSignatures.append(signature)
             payloadSignatures = payloadSignatures.sorted(by: <)
         }
 
+        /// Adds a payload signature for a signer's key, unless one already exists for the same
+        /// address and key index.
+        ///
+        /// The signer index is taken from the transaction's signers (proposer, payer, then
+        /// authorizers) and is `-1` when the address is not one of them.
+        ///
+        /// - Parameters:
+        ///   - address: The signing account's address.
+        ///   - keyIndex: The index of the key used to sign.
+        ///   - signature: The signature bytes.
         public mutating func addPayloadSignature(address: Address, keyIndex: Int, signature: Data) {
             // Avoid same signer with multiple signatures
             for sig in payloadSignatures {
@@ -238,6 +293,16 @@ public extension Flow {
             payloadSignatures = payloadSignatures.sorted(by: <)
         }
 
+        /// Adds an envelope signature for a signer's key, unless one already exists for the same
+        /// address and key index.
+        ///
+        /// The signer index is taken from the transaction's signers (proposer, payer, then
+        /// authorizers) and is `-1` when the address is not one of them.
+        ///
+        /// - Parameters:
+        ///   - address: The signing account's address.
+        ///   - keyIndex: The index of the key used to sign.
+        ///   - signature: The signature bytes.
         public mutating func addEnvelopeSignature(address: Address, keyIndex: Int, signature: Data) {
             // Avoid same signer with multiple signatures
             for sig in envelopeSignatures {
@@ -257,6 +322,9 @@ public extension Flow {
             envelopeSignatures = envelopeSignatures.sorted(by: <)
         }
 
+        /// Appends an envelope signature and keeps the list sorted.
+        ///
+        /// - Parameter signature: The signature to add.
         public mutating func addEnvelopeSignature(_ signature: TransactionSignature) {
             envelopeSignatures.append(signature)
             envelopeSignatures = envelopeSignatures.sorted(by: <)
@@ -275,13 +343,20 @@ protocol RLPEncodable {
 public extension Flow.Transaction {
     /// The transaction status
     enum Status: Int, CaseIterable, Comparable, Equatable, Codable, Sendable {
+        /// The status is not known.
         case unknown = 0
+        /// The transaction has been submitted and is waiting to be finalized.
         case pending = 1
+        /// The transaction's block is finalized, but the transaction has not been executed yet.
         case finalized = 2
+        /// The transaction has been executed, but its block is not sealed yet.
         case executed = 3
+        /// The transaction's result is sealed and final.
         case sealed = 4
+        /// The transaction expired before it was sealed.
         case expired = 5
 
+        /// A capitalized, human-readable name for the status, such as `"Sealed"`.
         public var stringValue: String {
             switch self {
             case .unknown:
