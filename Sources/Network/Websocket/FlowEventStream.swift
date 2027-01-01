@@ -117,11 +117,17 @@ public struct FlowEventFilter: Sendable, Equatable {
 public extension Flow {
     /// Arguments of an `events` subscription (WebSocket field names).
     struct WebSocketEventsArguments: Encodable, Sendable, Equatable {
+        /// Fully qualified event types to match, such as `A.<address>.<Contract>.<Event>` or `flow.<Event>`.
         public let eventTypes: [String]?
+        /// Account addresses to match, as 16 lowercase hex characters without the `0x` prefix.
         public let addresses: [String]?
+        /// Fully qualified contract identifiers to match, in the form `A.<address>.<Contract>`.
         public let contracts: [String]?
+        /// Block height to start streaming from, encoded as a decimal string.
         public let startBlockHeight: String?
+        /// Block ID to start streaming from, as a hex string.
         public let startBlockId: String?
+        /// Heartbeat interval in blocks, encoded as a decimal string.
         public let heartbeatInterval: String?
 
         private enum CodingKeys: String, CodingKey {
@@ -133,6 +139,15 @@ public extension Flow {
             case heartbeatInterval = "heartbeat_interval"
         }
 
+        /// Creates subscription arguments. Parameters left as `nil` are omitted from the encoded request.
+        ///
+        /// - Parameters:
+        ///   - eventTypes: Event types to match.
+        ///   - addresses: Account addresses to match.
+        ///   - contracts: Contract identifiers to match.
+        ///   - startBlockHeight: Block height to start from, as a decimal string.
+        ///   - startBlockId: Block ID to start from, as a hex string.
+        ///   - heartbeatInterval: Heartbeat interval in blocks, as a decimal string.
         public init(
             eventTypes: [String]? = nil,
             addresses: [String]? = nil,
@@ -153,10 +168,15 @@ public extension Flow {
     /// Wire payload of an `events` topic message: one block's matching events,
     /// or an empty list for a heartbeat.
     struct WebSocketEventsPayload: Decodable, Sendable {
+        /// ID of the block that produced these events, as a hex string.
         public let blockId: String?
+        /// Height of the block that produced these events.
         public let blockHeight: UInt64?
+        /// Timestamp of the block, as an ISO 8601 string.
         public let blockTimestamp: String?
+        /// Events that matched the subscription in this block. Empty for a heartbeat.
         public let events: [Flow.Event]
+        /// Sequence number of this message within the subscription.
         public let messageIndex: UInt64?
 
         private enum CodingKeys: String, CodingKey {
@@ -167,6 +187,14 @@ public extension Flow {
             case messageIndex = "message_index"
         }
 
+        /// Creates a payload from already decoded values.
+        ///
+        /// - Parameters:
+        ///   - blockId: ID of the block that produced the events.
+        ///   - blockHeight: Height of that block.
+        ///   - blockTimestamp: Timestamp of that block.
+        ///   - events: Events that matched the subscription.
+        ///   - messageIndex: Sequence number of this message.
         public init(
             blockId: String?, blockHeight: UInt64?, blockTimestamp: String?,
             events: [Flow.Event], messageIndex: UInt64?
@@ -188,6 +216,12 @@ public extension Flow {
             return nil
         }
 
+        /// Decodes a payload from the WebSocket wire format.
+        ///
+        /// Heights and indexes may arrive as strings or numbers, and a missing `events` list decodes as empty.
+        ///
+        /// - Parameter decoder: The decoder to read from.
+        /// - Throws: A decoding error if `block_id`, `block_timestamp` or `events` has the wrong type.
         public init(from decoder: Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             blockId = try container.decodeIfPresent(String.self, forKey: .blockId)
@@ -200,15 +234,23 @@ public extension Flow {
 
     /// One message of an event subscription.
     struct EventStreamBlock: Sendable {
+        /// ID of the block that produced these events, as a hex string.
         public let blockId: String?
+        /// Height of the block that produced these events.
         public let blockHeight: UInt64?
+        /// Timestamp of the block, as an ISO 8601 string.
         public let blockTimestamp: String?
+        /// Sequence number of this message within the subscription.
         public let messageIndex: UInt64?
+        /// Events that matched the subscription in this block. Empty for a heartbeat.
         public let events: [Flow.Event]
 
         /// Heartbeats carry no events; they only report the last block searched.
         public var isHeartbeat: Bool { events.isEmpty }
 
+        /// Creates a stream message from a decoded wire payload.
+        ///
+        /// - Parameter payload: The decoded `events` topic payload.
         public init(_ payload: WebSocketEventsPayload) {
             blockId = payload.blockId
             blockHeight = payload.blockHeight
@@ -217,6 +259,10 @@ public extension Flow {
             events = payload.events
         }
 
+        /// Returns the events whose type equals `type` exactly.
+        ///
+        /// - Parameter type: A fully qualified event type, such as `A.<address>.<Contract>.<Event>`.
+        /// - Returns: The matching events, in their original order.
         public func events(ofType type: String) -> [Flow.Event] {
             events.filter { $0.type == type }
         }
