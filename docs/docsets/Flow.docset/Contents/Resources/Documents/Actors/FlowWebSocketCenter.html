@@ -17,7 +17,7 @@
     <a title="FlowWebSocketCenter Actor Reference"></a>
     <header>
       <div class="content-wrapper">
-        <p><a href="../index.html">Flow Docs</a> (31% documented)</p>
+        <p><a href="../index.html">Flow Docs</a> (33% documented)</p>
         <div class="header-right">
           <form role="search" action="../search.json">
             <input type="text" placeholder="Search documentation" data-typeahead>
@@ -878,6 +878,17 @@ one <code>AsyncStream</code> would otherwise split messages between consumers.</
                         <p>Subscribes to the <code>events</code> topic. Each element is one block&rsquo;s matching
 events, or a heartbeat (<code>isHeartbeat</code>) with no events. Cancelling the
 consuming task unsubscribes. Omit both start parameters to stream live.</p>
+<div class="aside aside-note">
+    <p class="aside-title">Note</p>
+    <p>A connection supports at most 20 active subscriptions; see
+<code><a href="../Actors/FlowWebSocketCenter.html#/s:4Flow0A15WebSocketCenterC23activeSubscriptionCountSivp">activeSubscriptionCount</a></code>.</p>
+
+</div><div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    <p><code><a href="../Classes/Flow/FError.html">Flow.FError</a></code> if both start parameters are given, if <code>heartbeatInterval</code> is
+below 1, or if connecting or sending the subscribe message fails.</p>
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -892,6 +903,67 @@ consuming task unsubscribes. Omit both start parameters to stream live.</p>
 <span class="p">)</span> <span class="k">async</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt">AsyncThrowingStream</span><span class="o">&lt;</span><span class="kt"><a href="../Classes/Flow.html">Flow</a></span><span class="o">.</span><span class="kt">EventStreamBlock</span><span class="p">,</span> <span class="kt">Error</span><span class="o">&gt;</span></code></pre>
 
                         </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>filter</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>Selects the events to deliver. An event matching any entry is delivered.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>startBlockHeight</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>Block height to start from. Mutually exclusive with <code>startBlockID</code>.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>startBlockID</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>Block ID to start from. Mutually exclusive with <code>startBlockHeight</code>.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>heartbeatInterval</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>Heartbeat interval in blocks. Must be at least 1. Defaults to 10.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>A stream with one <code><a href="../Classes/Flow/EventStreamBlock.html">Flow.EventStreamBlock</a></code> per message. The stream finishes
+with an error if the server rejects the subscription or an events payload cannot be
+decoded.</p>
                       </div>
                     </section>
                   </div>
@@ -934,7 +1006,7 @@ consuming task unsubscribes. Omit both start parameters to stream live.</p>
           </section>
         </section>
         <section id="footer">
-          <p>&copy; 2026 <a class="link" href="" target="_blank" rel="external noopener"></a>. All rights reserved. (Last updated: 2026-12-31)</p>
+          <p>&copy; 2027 <a class="link" href="" target="_blank" rel="external noopener"></a>. All rights reserved. (Last updated: 2027-01-01)</p>
           <p>Generated by <a class="link" href="https://github.com/realm/jazzy" target="_blank" rel="external noopener">jazzy ♪♫ v0.15.5</a>, a <a class="link" href="https://realm.io" target="_blank" rel="external noopener">Realm</a> project.</p>
         </section>
       </article>

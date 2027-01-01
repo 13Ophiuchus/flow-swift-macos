@@ -17,7 +17,7 @@
     <a title="Flow Class Reference"></a>
     <header>
       <div class="content-wrapper">
-        <p><a href="../index.html">Flow Docs</a> (31% documented)</p>
+        <p><a href="../index.html">Flow Docs</a> (33% documented)</p>
         <div class="header-right">
           <form role="search" action="../search.json">
             <input type="text" placeholder="Search documentation" data-typeahead>
@@ -2239,7 +2239,22 @@ callers. Pass a suite-local actor in tests to avoid global state mutation.</p>
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Build, sign, and send a transaction from a <code><a href="../Protocols/CadenceTargetType.html">CadenceTargetType</a></code>.</p>
+                        <p>Builds, signs, and sends a transaction from a <code><a href="../Protocols/CadenceTargetType.html">CadenceTargetType</a></code>.</p>
+
+<p>The target&rsquo;s Base64-encoded Cadence script and arguments are placed in a new
+transaction. The first signer supplies the proposal key, the payer, and the only
+authorizer, and the gas limit is fixed at 9999. The transaction is then signed with
+<code>signers</code> and submitted.</p>
+<div class="aside aside-note">
+    <p class="aside-title">Note</p>
+    <p><code><a href="../Classes/Flow.html#/s:4FlowAAC7chainIDAB05ChainC0Ovp">chainID</a></code> defaults to <code>.mainnet</code>. Pass it explicitly on any other network.</p>
+
+</div><div class="aside aside-throws">
+    <p class="aside-title">Throws</p>
+    <p>An error if the script is not valid Base64, if <code>signers</code> is empty, or if
+building, signing, or sending the transaction fails.</p>
+
+</div>
 
                       </div>
                       <div class="declaration">
@@ -2262,19 +2277,59 @@ callers. Pass a suite-local actor in tests to avoid global state mutation.</p>
                             <tr>
                               <td>
                                 <code>
+                                <em>target</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The target that provides the Cadence script and its arguments.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>signers</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The signers for the transaction. Must not be empty.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>chainID</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The chain the transaction is built for. Defaults to <code>.mainnet</code>.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
                                 <em>access</em>
                                 </code>
                               </td>
                               <td>
                                 <div>
-                                  <p>The <code><a href="../Actors/FlowAccessActor.html">FlowAccessActor</a></code> to use for the RPC call.
-Defaults to the global <code><a href="../Enums/FlowActors.html#/s:4Flow0A6ActorsO6accessAA0A11AccessActorCvpZ">FlowActors.access</a></code> singleton for production
-callers. Pass a suite-local actor in tests to avoid global state mutation.</p>
+                                  <p>The <code><a href="../Actors/FlowAccessActor.html">FlowAccessActor</a></code> to use for the RPC call. Defaults to the global
+<code><a href="../Enums/FlowActors.html#/s:4Flow0A6ActorsO6accessAA0A11AccessActorCvpZ">FlowActors.access</a></code> singleton for production callers. Pass a suite-local actor
+in tests to avoid global state mutation.</p>
                                 </div>
                               </td>
                             </tr>
                           </tbody>
                         </table>
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>The ID of the submitted transaction.</p>
                       </div>
                     </section>
                   </div>
@@ -5105,7 +5160,7 @@ Wire format nests all fields one level deeper, under
           </section>
         </section>
         <section id="footer">
-          <p>&copy; 2026 <a class="link" href="" target="_blank" rel="external noopener"></a>. All rights reserved. (Last updated: 2026-12-31)</p>
+          <p>&copy; 2027 <a class="link" href="" target="_blank" rel="external noopener"></a>. All rights reserved. (Last updated: 2027-01-01)</p>
           <p>Generated by <a class="link" href="https://github.com/realm/jazzy" target="_blank" rel="external noopener">jazzy ♪♫ v0.15.5</a>, a <a class="link" href="https://realm.io" target="_blank" rel="external noopener">Realm</a> project.</p>
         </section>
       </article>
