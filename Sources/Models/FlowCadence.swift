@@ -20,8 +20,11 @@ import BigInt
 import Foundation
 
 public extension Flow {
+    /// The number of decimal places in Flow fixed-point values (`Fix64` and `UFix64`).
     static let decimal = 8
+    /// The event type emitted when an account is created.
     static let accountCreationEventType = "flow.AccountCreated"
+    /// The name of the event field that holds the new account address.
     static let accountCreationFieldName = "address"
 
     /// Cadence namespace container.
@@ -34,43 +37,81 @@ public extension Flow.Cadence {
     /// All the type in Cadence
     /// Find more detail here: https://docs.onflow.org/cadence/language/values-and-types
     enum FType: String, Codable, Equatable, CaseIterable, Sendable {
+        /// The Cadence `Void` type.
         case void = "Void"
+        /// The Cadence `Optional` type.
         case optional = "Optional"
+        /// The Cadence `Bool` type.
         case bool = "Bool"
+        /// The Cadence `String` type.
         case string = "String"
+        /// The Cadence `Int` type.
         case int = "Int"
+        /// The Cadence `UInt` type.
         case uint = "UInt"
+        /// The Cadence `Int8` type.
         case int8 = "Int8"
+        /// The Cadence `UInt8` type.
         case uint8 = "UInt8"
+        /// The Cadence `Int16` type.
         case int16 = "Int16"
+        /// The Cadence `UInt16` type.
         case uint16 = "UInt16"
+        /// The Cadence `Int32` type.
         case int32 = "Int32"
+        /// The Cadence `UInt32` type.
         case uint32 = "UInt32"
+        /// The Cadence `Int64` type.
         case int64 = "Int64"
+        /// The Cadence `UInt64` type.
         case uint64 = "UInt64"
+        /// The Cadence `Int128` type.
         case int128 = "Int128"
+        /// The Cadence `UInt128` type.
         case uint128 = "UInt128"
+        /// The Cadence `Int256` type.
         case int256 = "Int256"
+        /// The Cadence `UInt256` type.
         case uint256 = "UInt256"
+        /// The Cadence `Word8` type.
         case word8 = "Word8"
+        /// The Cadence `Word16` type.
         case word16 = "Word16"
+        /// The Cadence `Word32` type.
         case word32 = "Word32"
+        /// The Cadence `Word64` type.
         case word64 = "Word64"
+        /// The Cadence `Fix64` type.
         case fix64 = "Fix64"
+        /// The Cadence `UFix64` type.
         case ufix64 = "UFix64"
+        /// The Cadence `Array` type.
         case array = "Array"
+        /// The Cadence `Dictionary` type.
         case dictionary = "Dictionary"
+        /// The Cadence `Address` type.
         case address = "Address"
+        /// The Cadence `Path` type.
         case path = "Path"
+        /// The Cadence `Struct` type.
         case `struct` = "Struct"
+        /// The Cadence `Resource` type.
         case resource = "Resource"
+        /// The Cadence `Event` type.
         case event = "Event"
+        /// The Cadence `Character` type.
         case character = "Character"
+        /// The Cadence `Reference` type.
         case reference = "Reference"
+        /// The Cadence `Capability` type.
         case capability = "Capability"
+        /// The Cadence `Type` type.
         case type = "Type"
+        /// The Cadence `Contract` type.
         case contract = "Contract"
+        /// The Cadence `Enum` type.
         case `enum` = "Enum"
+        /// A type name that matches no known Cadence type.
         case undefined
 
         public init(rawValue: String) {
@@ -86,50 +127,89 @@ public extension Flow.Cadence {
     /// This enum is value-typed and contains only value types or
     /// value-typed wrappers, so it is safe to mark as Sendable for Swift 6.
     indirect enum FValue: Codable, Equatable, Sendable {
+        /// The Cadence `Void` value.
         case void
+        /// An optional value; `nil` represents an absent Cadence optional.
         case optional(FValue?)
+        /// A Cadence `Bool` value.
         case bool(Bool)
+        /// A Cadence `String` value.
         case string(String)
+        /// A Cadence `Character`, stored as a string.
         case character(String)
 
+        /// A Cadence `Int` value.
         case int(Int)
+        /// A Cadence `UInt` value.
         case uint(UInt)
+        /// A Cadence `Int8` value.
         case int8(Int8)
+        /// A Cadence `Uint8` value.
         case uint8(UInt8)
+        /// A Cadence `Int16` value.
         case int16(Int16)
+        /// A Cadence `Uint16` value.
         case uint16(UInt16)
+        /// A Cadence `Int32` value.
         case int32(Int32)
+        /// A Cadence `Uint32` value.
         case uint32(UInt32)
+        /// A Cadence `Int64` value.
         case int64(Int64)
+        /// A Cadence `Uint64` value.
         case uint64(UInt64)
+        /// A Cadence `Int128` value, stored as a `BigInt`.
         case int128(BigInt)
+        /// A Cadence `UInt128` value, stored as a `BigUInt`.
         case uint128(BigUInt)
+        /// A Cadence `Int256` value, stored as a `BigInt`.
         case int256(BigInt)
+        /// A Cadence `UInt256` value, stored as a `BigUInt`.
         case uint256(BigUInt)
 
         // TODO: Need to check for overflow and underflow
+        /// A Cadence `Word8` value.
         case word8(UInt8)
+        /// A Cadence `Word16` value.
         case word16(UInt16)
+        /// A Cadence `Word32` value.
         case word32(UInt32)
+        /// A Cadence `Word64` value.
         case word64(UInt64)
 
+        /// A Cadence `Fix64` fixed-point value, stored as a `Decimal`.
         case fix64(Decimal)
+        /// A Cadence `UFix64` unsigned fixed-point value, stored as a `Decimal`.
         case ufix64(Decimal) // Need to check
 
+        /// An array of Cadence values.
         case array([Flow.Cadence.FValue])
+        /// A Flow account address.
         case address(Flow.Address)
+        /// A Cadence path value.
         case path(Flow.Argument.Path)
+        /// A Cadence reference value.
         case reference(Flow.Argument.Reference)
+        /// A Cadence capability value.
         case capability(Flow.Argument.Capability)
+        /// A Cadence static type value.
         case type(Flow.Argument.StaticType)
+        /// A Cadence dictionary, stored as a list of key-value entries.
         case dictionary([Flow.Argument.Dictionary])
+        /// A Cadence struct value, stored with its type identifier and fields.
         case `struct`(Flow.Argument.Event)
+        /// A Cadence resource value, stored with its type identifier and fields.
         case resource(Flow.Argument.Event)
+        /// A Cadence event value, stored with its type identifier and fields.
         case event(Flow.Argument.Event)
+        /// A Cadence contract value, stored with its type identifier and fields.
         case contract(Flow.Argument.Event)
+        /// A Cadence enum value, stored with its type identifier and fields.
         case `enum`(Flow.Argument.Event)
 
+        /// A Cadence value that this SDK does not support.
         case unsupported
+        /// A placeholder for a value that failed to decode.
         case error
 
         var type: FType {
